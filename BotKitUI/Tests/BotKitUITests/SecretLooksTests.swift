@@ -5,10 +5,13 @@ import Testing
 
 /// The composer's "isso parece uma chave": keys yes, ordinary text and links no.
 @Test func keysAreSeen() {
-    #expect(SecretLooks.key(in: "minha chave é sk-proj-abcdEFGH1234ijklMNOP5678"))
-    #expect(SecretLooks.key(in: "ghp_abcdefghijklmnopqrstuvwxyz0123"))
-    #expect(SecretLooks.key(in: "AIzaSyD-abcdefghijklmnopqrstuvwxyz12345"))
-    #expect(SecretLooks.key(in: "token: 9fA3kLm2Qx7Vb1Nc8Rt4Yw6Ze0Ps5Hd3"))
+    // Synthetic values exercise each prefix without embedding credential-shaped literals.
+    let letters = String(repeating: "x", count: 35)
+    #expect(SecretLooks.key(in: "minha chave é sk-proj-" + letters))
+    #expect(SecretLooks.key(in: "ghp_" + letters))
+    #expect(SecretLooks.key(in: "AIza" + letters))
+    #expect(!SecretLooks.key(in: "AIza" + String(letters.prefix(29))))
+    #expect(SecretLooks.key(in: "token: " + String(repeating: "Abc9", count: 8)))
 }
 
 @Test func textAndLinksAreNot() {
