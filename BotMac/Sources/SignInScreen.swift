@@ -121,7 +121,7 @@ struct SignInScreen: View {
         if step == .email && route != .legacy {
             if route == .independent {
                 #if os(macOS)
-                return AttributedString("Escolha onde guardar suas conversas e executar as tarefas. Você escolhe a IA depois.")
+                return AttributedString("Já usava o Bots? Recupere seu histórico antes de criar uma instalação vazia. Você escolhe a IA depois.")
                 #else
                 return AttributedString("Escolha onde você configurou os Bots para conectar este iPhone.")
                 #endif

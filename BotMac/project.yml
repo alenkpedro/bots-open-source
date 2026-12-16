@@ -62,8 +62,8 @@ targets:
         PRODUCT_NAME: Bots
         # Bots Beta (scripts/beta-mac.sh) is .mac.beta, next to Bots.
         PRODUCT_BUNDLE_IDENTIFIER: com.pedroalencar.botclone.mac$(BOTS_MAC_SUFFIX)
-        MARKETING_VERSION: "1.4.8"
-        CURRENT_PROJECT_VERSION: "134"
+        MARKETING_VERSION: "1.4.9"
+        CURRENT_PROJECT_VERSION: "135"
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: $(BOTS_DISPLAY_NAME)
@@ -209,8 +209,8 @@ targets:
         CODE_SIGN_ENTITLEMENTS: ../BotiOS/Bots.entitlements
         PRODUCT_NAME: Bots
         PRODUCT_BUNDLE_IDENTIFIER: com.pedroalencar.botclone.ios$(BOTS_IOS_SUFFIX)
-        MARKETING_VERSION: "1.4.8"
-        CURRENT_PROJECT_VERSION: "134"
+        MARKETING_VERSION: "1.4.9"
+        CURRENT_PROJECT_VERSION: "135"
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: $(BOTS_DISPLAY_NAME)
@@ -263,8 +263,8 @@ targets:
       base:
         CODE_SIGN_ENTITLEMENTS: ../BotiOS/ShareExtension/ShareExtension.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.pedroalencar.botclone.ios$(BOTS_IOS_SUFFIX).share
-        MARKETING_VERSION: "1.4.8"
-        CURRENT_PROJECT_VERSION: "134"
+        MARKETING_VERSION: "1.4.9"
+        CURRENT_PROJECT_VERSION: "135"
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
@@ -298,8 +298,8 @@ targets:
       base:
         CODE_SIGN_ENTITLEMENTS: ../BotiOS/Widgets/Widgets.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.pedroalencar.botclone.ios$(BOTS_IOS_SUFFIX).widgets
-        MARKETING_VERSION: "1.4.8"
-        CURRENT_PROJECT_VERSION: "134"
+        MARKETING_VERSION: "1.4.9"
+        CURRENT_PROJECT_VERSION: "135"
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic

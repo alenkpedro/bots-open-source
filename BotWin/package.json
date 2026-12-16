@@ -1,7 +1,7 @@
 {
   "name": "bots-windows",
   "productName": "Bots",
-  "version": "1.4.8",
+  "version": "1.4.9",
   "private": true,
   "description": "Bots for Windows: the same app as on the Mac, on Electron.",
   "main": "out/main/index.js",

@@ -12,7 +12,7 @@ struct PhoneQRDialog: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduce
     let close: () -> Void
-    enum Target: String, CaseIterable { case source = "Pela loja", site = "Sem loja", pair = "Parear" }
+    enum Target: String, CaseIterable { case source = "Pela loja", site = "Instalar", pair = "Parear" }
     /// A pairing code on screen, until it expires.
     struct Code: Equatable { let link: String; let expires: Date }
     @State private var target: Target = .source
@@ -22,7 +22,7 @@ struct PhoneQRDialog: View {
     @State private var failure: String?
 
     init(close: @escaping () -> Void, target: Target = .source, login: Code? = nil) {
-        self.close = close; _target = State(initialValue: target); _login = State(initialValue: login)
+        self.close = close; _target = State(initialValue: target == .source ? .site : target); _login = State(initialValue: login)
     }
 
     /// `-previewQRTab "Sem loja"|"Parear"` (demo, screenshots): the dialog opens on that tab.
@@ -37,7 +37,7 @@ struct PhoneQRDialog: View {
 
     // The AltStore source stays on github.io: its address is how AltStore knows the source already added.
     static let source = "https://updates.example.invalid/bots/updates/altstore.json"
-    static let site = "https://updates.example.invalid/#instalar"
+    static let site = "https://github.com/alenkpedro/bots-open-source/blob/main/INSTALAR.md#iphone"
     /// What the QR opens on the iPhone: a page with "Copiar link da fonte" (the camera opens links,
     /// it can't copy them), or the install steps.
     private var qrLink: String { target == .source ? "https://updates.example.invalid/fonte.html" : Self.site }
@@ -56,7 +56,7 @@ struct PhoneQRDialog: View {
                     Spacer(minLength: Space.md)
                     IconButton("xmark", label: "Fechar", size: 28, action: close).keyboardShortcut(.cancelAction)
                 }
-                SegmentTabs(Target.allCases.map { ($0, $0.rawValue) }, selection: $target, filled: true)
+                SegmentTabs([Target.site, Target.pair].map { ($0, $0.rawValue) }, selection: $target, filled: true)
                 // Every tab the same size: the code on the left, the steps on the right, the buttons under them
                 // (Alex, 22/10: the window changed size from tab to tab and read as a wall of text).
                 TimelineView(.periodic(from: .timelineAnchor, by: 1)) { ctx in
@@ -123,7 +123,7 @@ struct PhoneQRDialog: View {
                     "Adicione na sua loja (FlareStore, AltStore…). As atualizações chegam por lá."]
         case .site:
             return ["Aponte a câmera do iPhone para o código.",
-                    "Siga o passo a passo para instalar o Bots num iPhone sem loja."]
+                    "Veja como compilar e assinar o app no Mac com o Xcode."]
         case .pair:
             if let d = DirectServer.current {
                 return [d.local ? "Configure o acesso HTTPS ao Mac. Para acessar fora de casa, você pode usar sua rede Tailscale." : "Na VPS, rode npm run pair na pasta botd.",

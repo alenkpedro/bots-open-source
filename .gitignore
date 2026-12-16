@@ -25,3 +25,8 @@ video/hyperframes/models/
 # A pasta das builds se chama build.noindex para o Spotlight e o Launchpad não listarem as cópias do app; BotMac/build é um atalho para ela.
 BotMac/build
 BotMac/build.noindex/
+
+# Recuperação pessoal
+*.botsrec
+pedido-publico.pem
+recuperacao.pem
