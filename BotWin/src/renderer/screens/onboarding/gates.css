@@ -1,0 +1,99 @@
+/* The sign-in and profile screens (SignInScreen.swift AuthMetrics/AuthColor, design/auth/mockup.html):
+   a lifted card on a darker page, fields a step lighter, pills 44 high like the Mac's. */
+:root, [data-theme="light"] { --auth-page: #F2F2F2; --auth-card: #FFFFFF; --auth-field: #F0F0F2; --auth-sep: #E2E2E2; --auth-shadow: rgba(0,0,0,0.10); --auth-glint-on: 0.5; }
+[data-theme="dark"] { --auth-page: #101010; --auth-card: #1C1C1E; --auth-field: #2A2A2D; --auth-sep: #2E2E2E; --auth-shadow: rgba(0,0,0,0.20); --auth-glint-on: 1; }
+
+.gate { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; background: var(--bg); }
+.gate-drag { position: absolute; top: 0; left: 0; right: 0; height: 52px; }
+.gate-col { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.key-input { font-size: 15px; max-width: 400px; }
+
+.auth-page { position: relative; height: 100%; overflow-y: auto; display: flex; align-items: center; justify-content: center; padding: 52px 16px 24px; background: var(--auth-page); }
+.auth-column { width: 380px; max-width: 100%; display: flex; flex-direction: column; align-items: stretch; }
+.auth-head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.auth-title { font: 700 28px/34px var(--font-sans); letter-spacing: -0.4px; color: var(--text); }
+.auth-subtitle { font: 400 15px/20px var(--font-sans); color: var(--text-muted); }
+.auth-strong { color: var(--text); font-weight: 600; }
+
+.auth-cast { position: relative; width: 380px; max-width: 100%; height: 110px; margin-top: 24px; z-index: 0; }
+.auth-cast-member { position: absolute; left: 50%; bottom: 0; animation: fade-in var(--base) ease-out; transition: transform var(--slow) var(--spring); }
+
+.auth-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 18px 16px 14px; border-radius: 26px;
+  background: var(--auth-card); box-shadow: 0 -6px 12px var(--auth-shadow); overflow: hidden; }
+[data-theme="dark"] .auth-card { box-shadow: 0 -6px 12px var(--auth-shadow), inset 0 1px 0 rgba(255,255,255,0.07); }
+/* A thin glint along the top edge, in the blue Bot's own colour. */
+.auth-glint { position: absolute; left: 0; right: 0; top: 0; height: 40px; pointer-events: none; opacity: var(--auth-glint-on);
+  background: radial-gradient(ellipse 90px 40px at 50% 0, rgba(92,205,251,0.10), transparent),
+              linear-gradient(90deg, transparent 60px, rgba(92,205,251,0.55) 50%, transparent calc(100% - 60px)) top / 100% 1px no-repeat; }
+
+.auth-field { position: relative; width: 100%; }
+.auth-field input { width: 100%; height: 44px; border-radius: 999px; background: var(--auth-field); padding: 0 44px 0 18px; border: 1.5px solid transparent; font: var(--type-body); color: var(--text); transition: border-color var(--fast) ease-out; }
+.auth-field input::placeholder { color: var(--text-subtle); }
+.auth-field input:focus { border-color: var(--focus); }
+.auth-field.error input { border-color: var(--danger); }
+.auth-field input.mono { font-family: var(--font-mono); }
+.auth-field input:focus-visible { outline: none; }
+.auth-eye { position: absolute; right: 10px; top: 7px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+
+.auth-primary { position: relative; width: 100%; height: 44px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: var(--type-body); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; transition: background var(--fast) ease-out, opacity var(--fast); }
+.auth-primary:disabled { background: var(--surface-2); color: var(--text-subtle); }
+.auth-primary:not(:disabled):active { opacity: 0.85; }
+.auth-primary-spin { position: absolute; }
+.auth-provider { width: 100%; height: 44px; border-radius: 999px; background: var(--auth-field); font: var(--type-body); font-weight: 600; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.auth-provider:hover:not(:disabled) { filter: brightness(0.97); }
+[data-theme="dark"] .auth-provider:hover:not(:disabled) { filter: brightness(1.12); }
+.auth-or { display: flex; align-items: center; gap: 8px; padding: 2px 6px; font: var(--type-caption); font-weight: 400; color: var(--text-subtle); }
+.auth-or span { flex: 1; height: 1px; background: var(--auth-sep); }
+.auth-link { font: var(--type-small); color: var(--link); padding: 2px 6px; }
+.auth-link:disabled { opacity: 0.45; }
+.auth-link.muted-link { color: var(--text-muted); }
+.auth-foot { font: var(--type-caption); font-weight: 400; color: var(--text-subtle); padding: 0 6px; }
+.auth-problem { font: var(--type-small); color: var(--danger); padding: 0 8px; animation: fade-in var(--fast) ease-out; }
+.auth-label { font: var(--type-caption); font-weight: 400; color: var(--text-muted); padding: 0 6px; margin-bottom: -4px; }
+.auth-who { gap: 8px; padding: 0 6px 2px; }
+.auth-who-mail { font: var(--type-body); font-weight: 600; color: var(--text); }
+.auth-disc { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(#3B3B3B, #242424); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10); }
+
+/* The e-mail code: 8 boxes in two groups; the digit hops in; a wave while checking; a shake when wrong. */
+.code-row { position: relative; display: flex; justify-content: center; cursor: text; }
+.code-input { position: absolute; width: 1px; height: 1px; opacity: 0.02; left: 50%; top: 50%; border: 0; padding: 0; }
+.code-groups { display: flex; gap: 14px; }
+.code-groups.shake { animation: code-shake 0.31s ease-out; }
+.code-group { display: flex; gap: 6px; }
+.code-slot { width: 34px; height: 46px; border-radius: 12px; background: var(--auth-field); display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px transparent; transition: background var(--base), box-shadow var(--fast); }
+.code-slot.current { box-shadow: inset 0 0 0 2px var(--focus); }
+.code-slot.checking { background: color-mix(in srgb, var(--success) 22%, transparent); animation: code-wave 1.08s ease-in-out infinite; }
+.code-digit { font: 600 24px/1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text); animation: code-hop 0.28s var(--bounce); }
+.code-caret { width: 2px; height: 21px; background: var(--focus); animation: code-blink 1s ease-in-out infinite; }
+@keyframes code-hop { from { transform: translateY(8px) scale(0.5); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes code-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes code-wave { 0% { transform: none; } 16% { transform: translateY(-6px); } 37%, 100% { transform: none; } }
+@keyframes code-shake { 0% { transform: none; } 22% { transform: translateX(-6px); } 45% { transform: translateX(6px); } 68% { transform: translateX(-4px); } 100% { transform: none; } }
+
+/* Crie seu perfil */
+.profile-photo { position: relative; border-radius: 50%; box-shadow: 0 10px 22px rgba(0,0,0,0.35), 0 0 0 2px rgba(255,255,255,0.10); }
+.profile-photo.drag-over { box-shadow: 0 0 0 4px var(--focus); }
+.profile-disc { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(#3A3A3F, #232326); color: #F2F2F2; font-weight: 600; letter-spacing: 0.5px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+.profile-loading { position: absolute; inset: 0; border-radius: 50%; background: color-mix(in srgb, var(--bg) 60%, transparent); display: flex; align-items: center; justify-content: center; }
+.camera-badge { position: absolute; right: -4px; bottom: -4px; border-radius: 50%; background: var(--auth-field); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px var(--auth-card); }
+/* This PC's database on its way (LocalStart.tsx, LocalServer.swift LocalStartScreen): a note, the bar while the data
+   comes home, the waiting line, and the quieter pill beside the main button. */
+.auth-note { font: var(--type-small); color: var(--text-muted); padding: 0 6px; }
+.auth-waiting { height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font: var(--type-body); color: var(--text-muted); }
+.auth-progress { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px; }
+.auth-bar { height: 6px; border-radius: 999px; background: var(--auth-field); overflow: hidden; }
+.auth-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width var(--base) ease-out; }
+.auth-progress-text { font: var(--type-small); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.auth-secondary { width: 100%; height: 44px; border-radius: 999px; background: var(--auth-field); font: var(--type-body); font-weight: 600; color: var(--text); }
+.auth-secondary:hover:not(:disabled) { filter: brightness(0.97); }
+[data-theme="dark"] .auth-secondary:hover:not(:disabled) { filter: brightness(1.12); }
+.auth-pick { display: flex; flex-direction: column; gap: 2px; padding: 2px 0; animation: fade-in var(--fast) ease-out; }
+.auth-pick button { text-align: left; font: var(--type-small); color: var(--link); padding: 6px; border-radius: 8px; }
+.auth-pick button:hover { background: var(--auth-field); }
+.auth-row-title { font: var(--type-body); font-weight: 600; color: var(--text); }
+.auth-row-detail { font: var(--type-caption); font-weight: 400; color: var(--text-muted); }
+.auth-skip { width: 100%; padding: 4px 0 2px; font: var(--type-body); color: var(--text-muted); }
+.auth-skip:disabled { opacity: 0.45; }
+
+/* the caret stays lit instead of blinking */
+@media (prefers-reduced-motion: reduce) { .code-slot.checking, .code-groups.shake, .code-caret { animation: none; } }

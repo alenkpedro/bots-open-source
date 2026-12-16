@@ -1,0 +1,38 @@
+/* A Bot asleep (SleepingMascot.swift, LayerAnimations.swift): a breath every 4 s from the ground up, the head
+   nodding with it, and three z's rising off its top right corner, growing and fading (in fast, out slow). */
+.sleepy, .sleeping { position: relative; display: inline-block; flex-shrink: 0; pointer-events: none; }
+.sleeping-bot { position: absolute; }
+.breathe { display: block; transform-origin: 50% 100%; animation: breathe 4s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { transform: rotate(-4deg) scale(1, 1); }
+  50% { transform: rotate(-2.5deg) scale(0.98, 1.035); }
+}
+.snore-z { position: absolute; left: calc(var(--s) * 0.83); top: calc(var(--s) * 0.1); font-weight: 700; line-height: 1; color: var(--text-muted);
+  font-family: ui-rounded, "Segoe UI", var(--font-sans); opacity: 0; transform: translate(-50%, -50%); animation: snore 4.2s linear infinite; }
+@keyframes snore {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+  25% { opacity: 0.75; transform: translate(calc(-50% + var(--s) * 0.07), calc(-50% - var(--s) * 0.1)) scale(1.19); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--s) * 0.28), calc(-50% - var(--s) * 0.4)) scale(1.77); }
+}
+.sleeping.awake .breathe { animation: none; transform: none; transition: transform 220ms var(--bounce); }
+.sleeping.awake .breathe.hop { transform: translateY(-16%) scale(0.94, 1.06); }
+.sleeping.awake .snore-z { animation: none; opacity: 0; transition: opacity var(--base) ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .breathe { animation: none !important; transform: rotate(-4deg); }
+  .snore-z { animation: none !important; opacity: 0.7; transform: translate(calc(-50% + var(--still-x)), calc(-50% + var(--still-y))); }
+}
+
+/* A new Bot being born (BotBirth.swift). */
+.birth { position: relative; display: inline-block; flex-shrink: 0; }
+.birth-dot { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+.birth-mascot { position: absolute; inset: 0; transform-origin: 50% 100%; }
+
+/* The loading face (LoadingFace.swift): it pops in, then hops when it looks back at you. */
+.loading-face { display: inline-flex; animation: face-in 450ms var(--bounce) both; }
+@keyframes face-in { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+.loading-face-hop { display: inline-block; transform-origin: 50% 100%; transition: transform 300ms var(--bounce); }
+.loading-face-hop.hop { transform: translateY(var(--hop)) scale(0.94, 1.06); transition-duration: var(--base); }
+
+/* A Bot woken up in the list: one hop. */
+.avatar-hop { animation: avatar-hop 420ms var(--bounce); transform-origin: 50% 100%; }
+@keyframes avatar-hop { 0% { transform: none; } 45% { transform: translateY(-16%) scale(0.94, 1.06); } 100% { transform: none; } }

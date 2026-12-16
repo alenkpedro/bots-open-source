@@ -1,0 +1,95 @@
+/* The conversation of 13–14/11 (ConversationView.swift, BrainMenu.swift, ChatLines.swift, SelectionBar.swift,
+   RootView.swift NothingOpenView), beside conversation.css and conversation-12.css. */
+
+/* ── Header: the Bot floating with its name capsule, a channel's two lines ── */
+.conv-header.floating { height: 76px; align-items: flex-start; }
+.conv-header.floating::after { top: 76px; }
+.floating-bot { position: relative; width: 48px; height: 52px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: none; padding: 0; }
+/* Over the Bot's chin, not its face; the rest hangs 14 below the row. */
+.floating-name { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  max-width: min(420px, 60vw); padding: 3px 6px 3px 10px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 0.5px var(--border);
+  color: var(--text); transition: background var(--fast) ease-out; }
+.floating-name.hover { background: var(--surface-hover); }
+.floating-chevron { display: inline-flex; transition: opacity var(--fast) ease-out; }
+.header-pill.tall { height: 38px; padding: 0 12px; }
+.channel-title { align-items: center; min-width: 0; line-height: 1.15; }
+
+/* The brain's pill: only the engine's logo and ⌄. */
+.brain-chip { height: 28px; padding: 0 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; transition: background var(--fast) ease-out, color var(--fast) ease-out; }
+.brain-chip:hover, .brain-chip.open { background: var(--surface-hover); color: var(--text); }
+
+/* ── The brain picker (BrainChipMenu) ── */
+.brain-chip-menu { padding: 4px; display: flex; flex-direction: column; max-height: min(620px, calc(100vh - 80px)); overflow-y: auto; }
+.brain-chip-menu .brain-menu-divider { margin: 0 8px; }
+.brain-engines { gap: 4px; padding: 8px 8px 0; }
+.engine-dot { border-radius: 50%; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0;
+  box-shadow: inset 0 0 0 1.5px transparent; transition: background var(--fast) ease-out; }
+.engine-dot:hover { background: var(--surface-hover); }
+.engine-dot.on { background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.brain-engine-name { gap: 1px; padding: 8px 8px 12px; min-width: 0; }
+.brain-models { gap: 12px; padding: 12px 8px; }
+.brain-chips { gap: 4px; flex-wrap: wrap; }
+.model-pill { height: 26px; max-width: 100%; padding: 0 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid transparent; transition: background var(--fast) ease-out; }
+.model-pill:hover { background: var(--surface-hover); }
+.model-pill.on { color: var(--accent-ink); font-weight: 600; background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.brain-levels { gap: 2px; padding: 2px; border-radius: 10px; background: var(--surface-2); }
+.brain-level { flex: 1; min-width: 0; height: 24px; border-radius: 6px; background: none; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brain-level.on { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.18); }
+.strength-scale { gap: 4px; }
+.strength-ends { justify-content: space-between; font-weight: 400; }
+.strength-track { position: relative; height: 24px; }
+.strength-rail, .strength-fill { position: absolute; top: 10px; height: 4px; border-radius: 2px; }
+.strength-rail { left: 9px; right: 9px; background: var(--surface-2); }
+.strength-fill { left: 9px; background: var(--accent); }
+.strength-stop { position: absolute; top: 0; width: 24px; height: 24px; margin-left: -12px; padding: 0; border-radius: 50%; background: none; display: inline-flex; align-items: center; justify-content: center; }
+.strength-stop > span { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--border), 0 1px 1.5px rgba(0, 0, 0, 0.2); transition: width var(--fast) ease-out, height var(--fast) ease-out; }
+:root[data-theme="dark"] .strength-stop > span { background: #4e4e4e; }
+.strength-stop.on > span, :root[data-theme="dark"] .strength-stop.on > span { width: 18px; height: 18px; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), 0 1px 1.5px rgba(0, 0, 0, 0.2); }
+.strength-names { justify-content: space-between; gap: 4px; }
+.strength-names button { background: none; padding: 0; min-width: 0; color: inherit; }
+.strength-names button.muted { color: var(--text-muted); }
+.brain-plan { gap: 6px; padding: 12px 8px; }
+.plan-meters { gap: 6px; }
+.limit-bar { display: block; height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.limit-bar > span { display: block; height: 100%; border-radius: 2px; }
+
+/* ── The working row over the composer: the messages fade under it and stop clear of it ── */
+.messages-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.work-row-slot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none; }
+.work-row-slot:not(:empty) { background: var(--bg); }
+.work-row-slot:not(:empty)::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), var(--bg)); }
+.work-row { max-width: 1000px; margin: 0 auto; padding: 0 20px 8px; pointer-events: auto; display: flex; }
+.work-row .working-line { margin-top: 0; }
+
+/* ── The bar under a passage of a Bot's message: the pages' SelectionBar (`kind="message"`), placed here ── */
+.passage-bar { position: absolute; z-index: 7; display: inline-flex; white-space: nowrap; animation: pop-in var(--fast) ease-out; transition: opacity var(--fast) ease-out; }
+@media (prefers-reduced-motion: reduce) { .passage-bar { animation: none; } }
+
+/* ── A channel in lines (MessageLine): face, name, time and read marks; a soft ground under the pointer ── */
+.msg-line-row { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 2px 8px; margin: 0 -8px; border-radius: 14px; min-width: 0; }
+.msg-line-row.acts:hover { background: var(--surface); }
+.line-face { width: 32px; flex-shrink: 0; display: flex; justify-content: flex-end; padding-top: 2px; }
+.line-hover-time { visibility: hidden; padding-top: 3px; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.msg-line-row:hover .line-hover-time { visibility: visible; }
+.line-content { min-width: 0; gap: 2px; }
+.line-name-row { gap: 6px; align-items: baseline; min-width: 0; }
+.line-name { font: var(--type-body); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding: 0; background: none; text-align: left; }
+button.line-name:hover { text-decoration: underline; }
+.line-time { font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+.read-marks { display: inline-flex; align-items: center; flex-shrink: 0; }
+.line-body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; max-width: 100%; font: var(--type-body); line-height: 22px; overflow-wrap: anywhere; color: var(--text); }
+.line-text { white-space: pre-wrap; }
+.line-md, .line-md p, .line-md .md-list, .line-md .md-quote { line-height: 22px; }
+.line-reactions { padding-top: 2px; }
+.line-reactions .reaction-pill2 { position: static; box-shadow: none; }
+.msg.lined .msg-line.user, .msg.lined .msg-line.bot { padding: 0; justify-content: flex-start; }
+.messages-col .msg-line-row > .msg-actions { left: auto; right: 8px; top: -14px; padding: 2px; z-index: 2; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+.msg-line-row:hover > .msg-actions { opacity: 1; pointer-events: auto; }
+
+/* ── No conversation open (NothingOpenView) ── */
+.start-screen { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px 24px 84px; background: var(--bg); }
+.start-screen-body { align-items: center; gap: 12px; text-align: center; }
+.start-mascot { display: inline-flex; margin-bottom: 4px; }
+.start-title { margin: 0; font: 700 28px/34px var(--font-sans); letter-spacing: -0.01em; color: var(--text); }
+.start-hint { margin: 0; gap: 4px; flex-wrap: wrap; justify-content: center; }

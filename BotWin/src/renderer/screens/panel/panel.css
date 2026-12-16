@@ -1,0 +1,226 @@
+.right-panel { position: relative; height: 100%; display: flex; flex-direction: column; min-height: 0; padding-top: 40px; }
+.panel-top-buttons { position: absolute; top: 10px; right: 12px; display: flex; gap: 6px; z-index: 3; }
+:root:not(.mac) .panel-top-buttons { top: 58px; }
+/* Below Windows' buttons the panel's content starts lower too: at 40 px the top fade (88 px here) crossed the
+   Bot's face like a shadow through the middle (Pessoa3, 26/10). */
+:root:not(.mac) .right-panel { padding-top: 88px; }
+.panel-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; color: var(--text); }
+.panel-circle:hover { background: var(--surface-hover); }
+.panel-scroll { flex: 1; overflow-y: auto; min-height: 0; }
+.avatar-edit { position: relative; border-radius: 16px; }
+.avatar-pencil { position: absolute; right: -4px; bottom: -4px; opacity: 0; transition: opacity var(--fast); color: var(--text); background: var(--bg); border-radius: 50%; display: inline-flex; }
+.avatar-edit:hover .avatar-pencil { opacity: 1; }
+.name-field { width: 180px; text-align: center; height: 28px; }
+.memory-row .memory-trash { opacity: 0; transition: opacity var(--fast); }
+.memory-row:hover .memory-trash { opacity: 1; }
+.library-row { height: 32px; display: flex; align-items: center; gap: 8px; width: 100%; }
+.library-row:hover .t-small { color: var(--accent-ink); }
+.routine-card { background: var(--surface-2); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.member-row { min-height: 48px; padding: 8px; border-radius: 10px; background: var(--surface); display: flex; align-items: center; gap: 10px; cursor: default; }
+.member-row:hover { background: var(--surface-2); }
+.thread-header { height: 48px; padding: 0 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; gap: 4px; }
+.avatar-editor { width: 300px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 8px; }
+.grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; justify-items: center; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; justify-items: center; }
+.pick-ring { padding: 4px; border-radius: 50%; box-shadow: 0 0 0 1.5px transparent; }
+.pick-ring.on { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--text) 70%, transparent); }
+.pick-ring:hover { background: var(--surface-2); }
+.hue-dot { width: 22px; height: 22px; border-radius: 50%; margin: 3px; }
+.hue-dot.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+
+/* The Bot's and the group's panel (DetailsPanel.swift, 655e94b / 4752368): 16 on the sides, 24 on top.
+   Nothing inside can make the column wider than the panel (d6dd4e1). */
+.panel-column { display: flex; flex-direction: column; gap: 16px; padding: 24px 16px 20px; min-width: 0; width: 100%; box-sizing: border-box; }
+.panel-name { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; color: var(--text); text-align: center; overflow-wrap: anywhere; cursor: default; }
+.panel-actions { display: flex; gap: 4px; }
+.panel-action { flex: 1; min-width: 0; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 4px;
+  color: var(--link); background: var(--surface); border-radius: 8px; border: 1px solid var(--border); }
+.panel-action .t-caption { font-weight: 500; max-width: 100%; }
+.panel-action:hover { background: var(--surface-hover); }
+.panel-tabs { overflow-x: auto; scrollbar-width: none; display: flex; }
+.panel-tabs::-webkit-scrollbar { display: none; }
+.panel-tabs .segtab { white-space: nowrap; flex-shrink: 0; }
+.panel-group { display: flex; flex-direction: column; padding: 0; background: var(--surface); border-radius: 8px; min-width: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--border) 85%, transparent); }
+/* Like Editar Bot everywhere (Alex, 28/10): a line between rows, and the top of a Bot's or a group's panel on a band of its colour. */
+.panel-group > * + * { border-top: 1px solid var(--border); }
+.hero-band { width: 100%; padding: 20px 8px; border-radius: 12px; background: linear-gradient(color-mix(in srgb, var(--hue) 26%, transparent), color-mix(in srgb, var(--hue) 6%, transparent)); }
+.panel-row { display: flex; align-items: center; gap: 8px; padding: 4px 12px; min-height: 40px; min-width: 0; }
+.panel-row-label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; text-align: left; color: inherit; }
+button.panel-row-label:hover .panel-row-icon { background: var(--surface-hover); }
+.panel-row-icon { width: 26px; height: 26px; border-radius: 7px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+/* The title keeps its room; the value beside it is cut first. */
+.panel-row-text { gap: 1px; min-width: 0; flex-shrink: 0; max-width: 70%; }
+.panel-row-value { flex-shrink: 1; }
+.panel-file { display: flex; align-items: center; gap: 8px; padding: 5px 12px; width: 100%; min-width: 0; }
+.panel-file:hover .t-small { color: var(--accent-ink); }
+.file-tile { width: 30px; height: 30px; border-radius: 7px; color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 100%; border-radius: var(--r-lg); overflow: hidden; }
+.media-tile { position: relative; aspect-ratio: 1; background: var(--surface-2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.media-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-play { position: absolute; right: 6px; bottom: 6px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.6)); display: inline-flex; }
+.panel-member { display: flex; align-items: center; gap: 8px; padding: 4px 12px; min-height: 44px; width: 100%; min-width: 0; }
+.panel-member:hover { background: var(--surface-hover); }
+.leader-tag { font: var(--type-caption); font-weight: 600; color: var(--link); padding: 1px 5px; border-radius: 5px; background: color-mix(in srgb, var(--link) 14%, transparent); flex-shrink: 0; }
+.job-editor { font-size: 14px; line-height: 20px; background: var(--surface-2); border-color: var(--border-input); padding: 8px; min-height: 0; }
+
+/* Routines as blocks (RoutineNode, RoutineWire). */
+.routine-node { display: flex; align-items: flex-start; gap: 8px; padding: 8px; background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1.5px transparent; transition: box-shadow var(--slow) ease-out; }
+.routine-node.running { animation: routine-pulse 1.8s ease-in-out infinite; }
+@keyframes routine-pulse { 0%, 100% { box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px color-mix(in srgb, var(--accent) 10%, transparent); } 50% { box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px color-mix(in srgb, var(--accent) 35%, transparent); } }
+.routine-node-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--surface-hover); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.routine-pop { animation: pop-in var(--base) var(--ease-out); }
+.routine-wire { position: relative; display: block; width: 2px; height: 14px; margin-left: 22px; background: var(--border); overflow: hidden; }
+.routine-wire.flowing::after { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: 6px; border-radius: 1px; background: var(--accent); animation: routine-flow 0.9s linear infinite; }
+@keyframes routine-flow { from { transform: translateY(-6px); } to { transform: translateY(14px); } }
+/* Reduzir movimento: the running block keeps its ring, lit and still; the light on the wire has left it. */
+@media (prefers-reduced-motion: reduce) {
+  .routine-node.running { animation: none; box-shadow: 0 0 0 1.5px var(--accent), 0 0 8px color-mix(in srgb, var(--accent) 10%, transparent); }
+  .routine-wire.flowing::after { display: none; }
+}
+
+/* Teams (TeamViews.swift). */
+.quiet-field { background: var(--surface-2); border: 0; height: auto; min-height: 28px; padding: 6px 8px; border-radius: var(--r-sm); }
+textarea.quiet-field { resize: none; line-height: 18px; }
+.quiet-field:focus-visible { box-shadow: inset 0 0 0 1px var(--focus); } /* no border to colour: the focus line inside, like .know-search */
+.done-bar { display: block; height: 4px; border-radius: 2px; background: var(--surface-hover); overflow: hidden; }
+.done-bar > span { display: block; height: 100%; border-radius: 2px; background: var(--success); transition: width 400ms var(--bounce-soft); }
+.task-row { display: flex; align-items: flex-start; gap: 8px; padding: 2px 0; }
+.task-check, .task-who { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 50%; }
+.task-who-pop { display: inline-flex; animation: who-pop var(--slow) var(--bounce); }
+@keyframes who-pop { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.task-nobody { width: 22px; height: 22px; border-radius: 50%; border: 1.2px dashed var(--text-subtle); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; }
+.check .check-fill { transform-origin: 9px 9px; transform: scale(0.01); opacity: 0; transition: transform 300ms var(--bounce), opacity var(--base); }
+.check.done .check-fill { transform: scale(1); opacity: 1; }
+.check .check-tick { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 280ms ease-out; }
+.check.done .check-tick { stroke-dashoffset: 0; transition-delay: 60ms; }
+/* A line drawn through finished text, left to right. */
+.strike { background-image: linear-gradient(var(--text-subtle), var(--text-subtle)); background-repeat: no-repeat; background-position: 0 55%; background-size: 0 1.2px; transition: background-size 300ms ease-out, color 300ms; align-self: flex-start; }
+.strike.on { background-size: 100% 1.2px; }
+.note-row { gap: 2px; padding: 2px 0; width: 100%; }
+.note-row:hover .t-small { color: var(--accent-ink); }
+.memory-card { padding: 4px; border-radius: var(--r-sm); background: var(--surface); }
+
+
+/* ── 1.2 (DetailsPanel.swift, Groups.swift, GroupPeople.swift, ComputerScreen.swift) ── */
+/* What scrolls fades under the buttons' line instead of being cut there (RootView, Iago's audit 22/10). */
+.panel-top-fade { position: absolute; left: 0; right: 0; top: 40px; height: 16px; background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent)); pointer-events: none; z-index: 2; }
+:root:not(.mac) .panel-top-fade { top: 88px; }
+.three-lines { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* The pills under a name: the brain and the state, or people, leader and state. */
+.panel-pills { gap: 4px; margin-top: 8px; justify-content: center; flex-wrap: wrap; max-width: 100%; }
+.panel-pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--surface-2); color: var(--text); min-width: 0; max-width: 100%; }
+.state-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+/* Name and role edited in place: text that turns into a field. */
+.inline-text { padding: 0 4px; border-radius: 4px; cursor: text; text-align: center; overflow-wrap: anywhere; }
+.inline-text:hover { background: var(--surface-2); }
+.inline-text.empty { color: var(--text-subtle); }
+.inline-field { border: 0; outline: none; background: transparent; text-align: center; padding: 0 4px; max-width: 100%; color: var(--text); font: inherit; }
+.inline-field:focus-visible { border-radius: var(--r-xs); box-shadow: 0 0 0 1px var(--focus); } /* the text became a field: the line says where the keyboard is */
+input.inline-field.panel-name { font-size: 20px; font-weight: 700; }
+input.inline-field.t-small { font: var(--type-small); }
+.lib-thumb { width: 30px; height: 30px; border-radius: 7px; overflow: hidden; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.lib-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* The Computador tab: 16:10 like the screen that takes the card's place, so nothing jumps when it wakes. */
+.screen-card { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; box-sizing: border-box; }
+button.screen-card:hover:not(:disabled) { background: var(--surface-hover); }
+.screen-live { position: relative; width: 100%; border-radius: var(--r-md); overflow: hidden; display: block; }
+.screen-live .live-screen { aspect-ratio: 16 / 10; }
+.screen-open { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--text); }
+.screen-pill { gap: 10px; padding: 4px 6px 4px 12px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+/* Editar Bot: as tall as its tab, up to a cap. */
+.editor-scroll { max-height: 540px; overflow-y: auto; min-height: 120px; }
+/* Editar Bot in the frame of the group's sheets (Alex, 28/10): its background, the tabs over a line, groups with an edge and a line between rows. */
+.create-sheet.editor-sheet { border-radius: 8px; padding: 0 20px 18px; background: color-mix(in srgb, var(--surface) 72%, var(--bg)); gap: 14px; }
+.editor-sheet .editor-scroll { border-top: 1px solid var(--border); padding-top: 14px; }
+.editor-hero { gap: 14px; align-items: center; margin: 0 -20px; padding: 22px 20px 18px; position: relative; background: linear-gradient(color-mix(in srgb, var(--hue) 28%, transparent), color-mix(in srgb, var(--hue) 8%, transparent)); }
+.editor-hero-name { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--text); }
+.editor-hero-state { gap: 5px; height: 22px; padding: 0 8px; margin-top: 4px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.editor-hero-close { position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--text); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.editor-card { gap: 4px; align-items: flex-start; text-align: left; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface-2) 55%, transparent); color: var(--text); min-width: 0; }
+.editor-card.row { align-items: center; }
+.editor-card:hover { background: var(--surface-hover); }
+.editor-tile-icon { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; background: color-mix(in srgb, var(--hue) 16%, transparent); }
+.editor-tile-value { font-size: 17px; font-weight: 600; }
+.three-lines { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.editor-sheet .panel-group { border: 1px solid color-mix(in srgb, var(--border) 85%, transparent); border-radius: 8px; padding: 0; overflow: hidden; }
+.editor-sheet .panel-group > * + * { border-top: 1px solid var(--border); }
+.editor-sheet .editor-foot { border-top: 1px solid var(--border); padding-top: 12px; }
+.profile-field { border: 0; outline: none; background: transparent; text-align: right; font: var(--type-body); color: var(--text); width: 100%; max-width: 260px; min-width: 60px; }
+/* Groups with colleagues: Dono / Admin beside a name, Pessoas, the invite. */
+.person-tag { font: var(--type-caption); font-weight: 600; color: var(--text-muted); padding: 1px 5px; border-radius: 5px; background: var(--surface-2); flex-shrink: 0; }
+.person-row { gap: 8px; padding: 0 8px; min-height: 48px; border-radius: var(--r-md); background: var(--surface); }
+.pitch-faces { gap: 0; }
+.pitch-seat { display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 3px var(--surface-2); background: var(--surface-2); margin-left: -10px; }
+.pitch-seat:first-child { margin-left: 0; }
+.pitch-empty { width: 48px; height: 48px; margin-left: 6px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--text-subtle) 60%, transparent); display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.perk-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.invite-qr { padding: 8px; border-radius: var(--r-md); background: #fff; image-rendering: pixelated; }
+.invite-url { align-self: stretch; padding: 0 12px; min-height: 36px; line-height: 36px; border-radius: var(--r-md); background: var(--surface-2); font-size: 13px; }
+.freedom { padding-top: 12px; border-top: 1px solid var(--border); }
+.panel-textbox { background: var(--surface-2); border-color: var(--border-input); padding: 8px; font: var(--type-body); resize: vertical; line-height: 20px; }
+/* Ajustes › Memórias and Habilidades: one closed block per Bot, actions on hover. */
+.know-block { background: var(--settings-card, var(--surface)); border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); border-radius: 12px; overflow: hidden; }
+.know-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; text-align: left; color: var(--text); }
+.know-chev { transition: transform var(--disclose); }
+.know-chev.open { transform: rotate(90deg); }
+.know-row { border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+.know-line { padding: 6px 12px; min-height: 32px; }
+.hover-actions .know-icons { opacity: 0; transition: opacity var(--fast); }
+.hover-actions:hover .know-icons, .hover-actions:focus-within .know-icons { opacity: 1; }
+.hover-actions:hover { background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.know-search { gap: 4px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent); }
+.know-search:focus-within { box-shadow: inset 0 0 0 1px var(--focus); }
+.know-search input { border: 0; outline: none; background: transparent; font: var(--type-small); color: var(--text); width: 160px; }
+.know-search.wide { height: 30px; border-radius: var(--r-md); background: var(--surface-2); box-shadow: none; }
+.know-search.wide input { width: 100%; }
+.know-search.wide:focus-within { box-shadow: inset 0 0 0 1px var(--focus); } /* .wide's box-shadow: none had taken the focus line away */
+
+/* The frame of a panel's sheets (PanelSheet): solid, 8 px corners on Windows, the title 17/600 with a quiet line
+   beside it, groups with a border on a slightly darker sheet (Iago's redesign, approved by Alex 26/10). */
+.dialog-card.panel-sheet { border-radius: var(--r-win); padding: 18px 20px 20px; background: color-mix(in srgb, var(--surface) 72%, var(--bg)); }
+.panel-sheet .dialog-close { top: 14px; right: 14px; }
+.panel-sheet-head { gap: 8px; align-items: baseline; padding-right: 32px; min-width: 0; }
+.panel-sheet-title { font: var(--type-title); color: var(--text); }
+.panel-sheet-body { gap: 14px; }
+.panel-sheet .panel-group, .sheet-group { background: var(--surface); border: 1px solid color-mix(in srgb, var(--border) 85%, transparent); border-radius: var(--r-win); }
+.sheet-group { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.sheet-group-title { gap: 8px; font: var(--type-small); font-weight: 600; color: var(--text-muted); padding: 0 2px; }
+.sheet-row { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 12px 0 0; min-width: 0; }
+.sheet-row + .sheet-row { border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent); }
+.sheet-row-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; padding: 8px 0 8px 12px; text-align: left; color: inherit; }
+button.sheet-row-main:hover:not(:disabled) .sheet-row-title { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--text) 30%, transparent); }
+button.sheet-row-main:disabled { opacity: 0.45; cursor: default; }
+.sheet-row-title { font-size: 13px; line-height: 17px; font-weight: 500; color: var(--text); }
+.sheet-row-title.link { color: var(--link); }
+.sheet-tile { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 7px; background: var(--surface-2); }
+.sheet-tag { font: var(--type-caption); font-weight: 600; padding: 1px 6px; border-radius: 5px; flex-shrink: 0; color: var(--text-muted); background: var(--surface-2); }
+.sheet-tag.accent { color: var(--link); background: color-mix(in srgb, var(--link) 14%, transparent); }
+.sheet-more { width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); flex-shrink: 0; }
+.sheet-more:hover { background: var(--surface-2); color: var(--text); }
+/* Windows 11's switch in Pessoas: outlined when off, the accent when on, the word on its left. */
+.win-switch .toggle { width: 40px; height: 20px; background: transparent; box-shadow: inset 0 0 0 1px var(--text-muted); }
+.win-switch .toggle .toggle-knob { top: 5px; left: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); box-shadow: none; }
+.win-switch .toggle.on { background: var(--accent); box-shadow: none; }
+.win-switch .toggle.on .toggle-knob { background: var(--on-accent); transform: translateX(20px); }
+.win-switch .toggle.stretch .toggle-knob { width: 14px; }
+.win-switch .toggle.on.stretch .toggle-knob { transform: translateX(16px); }
+.no-routines { align-items: center; text-align: center; gap: 8px; padding: 20px 16px; border-radius: 8px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.no-routines-icon { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--hue) 16%, transparent); }
+.no-routines-title { font-size: 15px; font-weight: 600; color: var(--text); }
+/* Edge to edge over the card's side padding: inside it the glow stopped short of the sides (Alex, 29/10). */
+.screen-card:has(> .screen-waking) { padding: 0; overflow: hidden; }
+.screen-waking { align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; background: radial-gradient(circle, color-mix(in srgb, var(--hue) 12%, transparent), transparent 70%); }
+.screen-waking-glow { width: 128px; height: 128px; margin: -38px 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--hue) 36%, transparent), transparent 70%); animation: screen-breathe 3.1s ease-in-out infinite; }
+.screen-waking-bob { display: grid; animation: screen-bob 2.4s ease-in-out infinite; }
+.screen-waking-bar { position: relative; width: 120px; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; margin-top: 4px; }
+.screen-waking-bar > span { position: absolute; top: 0; left: -48px; width: 48px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--hue), transparent); animation: screen-sweep 1.4s linear infinite; }
+@keyframes screen-bob { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
+@keyframes screen-breathe { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+@keyframes screen-sweep { to { transform: translateX(168px); } }
+/* Reduzir movimento: the glow at full, the mascot in place, the bar without its light. */
+@media (prefers-reduced-motion: reduce) { .screen-waking-glow, .screen-waking-bob, .screen-waking-bar > span { animation: none; } }
+/* Memória grouped as lessons, preferences and facts, summaries (MemoryList.swift, 12/11). */
+.memory-group-title { margin: 8px 0 0; padding-left: 2px; font-weight: 600; }
+.memory-row:focus-within .memory-trash { opacity: 1; }

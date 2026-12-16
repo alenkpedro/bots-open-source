@@ -1,0 +1,49 @@
+/* "Conectar apps" (Connectors.swift, spec/screens.md §8). */
+.cx-sheet { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 0; height: 100%; min-height: 0; }
+.cx-title { padding-right: 44px; color: var(--text); }
+.cx-search { display: flex; align-items: center; gap: 4px; height: 34px; padding: 0 8px; background: var(--surface); border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); flex-shrink: 0; }
+/* the input has no outline (base.css), so the box shows the keyboard focus */
+.cx-search:focus-within { border-color: var(--focus); }
+.cx-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--text); }
+.cx-tabs { display: flex; gap: 4px; overflow-x: auto; padding-top: 2px; flex-shrink: 0; scrollbar-width: none; }
+.cx-tabs::-webkit-scrollbar { display: none; }
+.cx-tab { height: 28px; padding: 0 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.cx-tab.on { background: var(--text); color: var(--bg); }
+.cx-tab-count { color: var(--text-muted); }
+.cx-tab.on .cx-tab-count { color: color-mix(in srgb, var(--bg) 60%, transparent); }
+.cx-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 8px 0; }
+.cx-section { display: flex; flex-direction: column; gap: 8px; color: var(--text); }
+.cx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.cx-tile { display: flex; align-items: center; gap: 8px; height: 68px; padding: 0 8px; background: var(--surface); border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); transition: background var(--fast) ease-out; min-width: 0; }
+.cx-tile:hover { background: var(--surface-2); }
+.cx-tile .t-small.semibold { color: var(--text); }
+.cx-blurb { font-weight: 400; }
+.cx-footer { font-weight: 400; padding-bottom: 8px; }
+
+.cx-connected { background: var(--surface); border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+.cx-divider { height: 1px; background: color-mix(in srgb, var(--border) 60%, transparent); margin-left: 56px; }
+.cx-row { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; }
+.cx-chevron { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; }
+.cx-chevron:hover { background: var(--surface-hover); }
+.cx-details { display: flex; flex-direction: column; gap: 8px; padding-left: 44px; }
+.cx-details .t-caption.subtle { font-weight: 400; }
+
+.dialog-card.cx-modal { background: var(--bg); border-radius: 14px; }
+.cx-form { display: flex; flex-direction: column; gap: 12px; }
+.cx-form .t-title { color: var(--text); }
+.cx-form .t-caption.subtle { font-weight: 400; }
+.cx-buttons { gap: 8px; justify-content: flex-end; }
+.cx-link { color: var(--link); align-self: flex-start; padding: 0; background: none; }
+.cx-link:hover { text-decoration: underline; }
+.cx-plain { background: none; padding: 0; text-align: left; }
+.cx-plain:hover { color: var(--text-muted); }
+.cx-check { display: inline-flex; align-items: center; gap: 6px; cursor: default; color: var(--text); align-self: flex-start; }
+.cx-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--system-accent); }
+
+/* A connector's live dot and its last 14 days (UseTicks, Alex 29/10). */
+.cx-logo { position: relative; display: inline-flex; flex-shrink: 0; }
+.cx-dot { position: absolute; right: -2px; bottom: -2px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--surface); box-sizing: content-box; }
+.cx-dot.ok { background: var(--success); } .cx-dot.warn { background: var(--warning); } .cx-dot.bad { background: var(--danger); } .cx-dot.off { background: var(--text-subtle); }
+.cx-ticks { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; flex-shrink: 0; }
+.cx-ticks span { width: 3px; border-radius: 1px; background: var(--border); }
+.cx-ticks span.on { background: color-mix(in srgb, var(--success) 85%, transparent); }

@@ -1,0 +1,15 @@
+/* "Bot no cursor" over the live screen (ScreenBuddy.tsx): never takes a click. */
+.screen-buddy { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.screen-buddy-mascot { position: absolute; left: 0; top: 0; opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.4s ease-out; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3)); }
+.screen-buddy-mascot.on { opacity: 1; }
+.screen-buddy-lift { display: block; animation: screen-buddy-lift 0.7s ease-in-out; }
+@keyframes screen-buddy-lift { 50% { transform: scale(1.25); } }
+.screen-buddy-label { position: absolute; top: 50%; left: calc(100% + 4px); transform: translateY(-50%); font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; padding: 3px 7px; border-radius: 7px; }
+.screen-buddy-mascot.flip .screen-buddy-label { left: auto; right: calc(100% + 4px); }
+.screen-buddy-pulse { position: absolute; width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid; animation: screen-buddy-pulse 0.5s ease-out forwards; }
+@keyframes screen-buddy-pulse { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .screen-buddy-mascot { transition: opacity 0.3s; }
+  .screen-buddy-lift { animation: none; }
+}

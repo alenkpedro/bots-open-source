@@ -1,0 +1,118 @@
+/* Servers, the DMs and channel rows (BotKitUI Servers.swift, ChannelRows.swift; BotMac SidebarDMs.swift, BrainMenu.swift). */
+
+/* The servers' column left of the list: 98 wide (Layout.serverRail), the window's buttons clear above it. */
+.server-rail { width: 98px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; background: var(--sidebar); }
+.sidebar-mode > .server-rail { flex: 1; }
+.server-rail-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0; }
+.server-rail-scroll::-webkit-scrollbar { display: none; }
+.server-rail-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 12px; flex-shrink: 0; }
+.server-rail-divider { width: 29px; height: 2px; border-radius: 1px; background: var(--border); flex-shrink: 0; }
+.sidebar-split { display: flex; flex: 1; min-height: 0; }
+.sidebar-split > .server-rail { border-right: 1px solid var(--border); }
+.sidebar-split > .sidebar-list-col { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+
+/* A tile: its photo, else its letter or emoji in its colour on a soft fill of the same colour (30% of the side round). */
+.server-tile { display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; position: relative;
+  font-family: ui-rounded, "SF Pro Rounded", var(--font-sans); font-weight: 700; line-height: 1; user-select: none;
+  transition: background var(--base) ease-out, box-shadow var(--base) ease-out; }
+.server-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.server-tile.dms { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+
+.server-item { position: relative; width: 98px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.server-item .server-bar { position: absolute; left: -2px; top: 50%; width: 4px; border-radius: 2px; background: var(--text); transform: translateY(-50%);
+  transition: height var(--base) var(--spring), opacity var(--base) ease-out; }
+.server-item .drop-ring { position: absolute; inset: -3px; border-radius: 17px; box-shadow: 0 0 0 2px var(--accent); pointer-events: none; }
+.server-item .tile-wrap { position: relative; }
+.waiting-count { position: absolute; right: -5px; bottom: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--warning); color: var(--bg); font: 700 11px/1 var(--font-sans); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--sidebar); }
+.waiting-count.inline { position: static; box-shadow: none; }
+.new-server { width: 48px; height: 48px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--border-input, var(--border)) 55%, transparent);
+  display: flex; align-items: center; justify-content: center; color: var(--text-muted); margin-top: 2px; flex-shrink: 0; }
+.new-server:hover { background: var(--surface-2); color: var(--text); border-color: color-mix(in srgb, var(--border-input, var(--border)) 90%, transparent); }
+.server-tile-tip { position: fixed; transform: translateY(-50%); z-index: 80; pointer-events: none; padding: 6px 10px; border-radius: 8px; background: var(--surface);
+  border: 1px solid var(--border); box-shadow: var(--shadow-pop); font: 600 13px/18px var(--font-sans); color: var(--text); white-space: nowrap; animation: fade-in var(--fast) ease-out; }
+
+/* The plans' gauge and its panel (PlansGauge, PlansList, PlanMeters). */
+.plans-gauge { width: 34px; height: 34px; border-radius: 50%; position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.plans-gauge svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.plans-gauge span { font: 600 11px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+.plans-panel { position: fixed; z-index: 85; width: 280px; padding: 12px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 8px; animation: fade-in var(--fast) ease-out; max-height: calc(100vh - 16px); overflow-y: auto; }
+.plans-list { display: flex; flex-direction: column; gap: 12px; }
+.plan-meter { display: flex; flex-direction: column; gap: 3px; }
+.limit-bar { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.limit-bar > span { display: block; height: 100%; border-radius: 2px; }
+
+/* The top of the list while a server is open: its tile, its name and what the project is. */
+.server-header { display: flex; align-items: flex-start; gap: 12px; padding: 0 12px 8px; flex-shrink: 0; }
+.server-header .link { color: var(--link, var(--accent)); }
+
+/* Section headers with their "+" (ListSectionLabel, SectionAddButton). */
+.section-head { position: relative; display: flex; align-items: center; }
+.section-head .list-section { padding: 12px 8px 8px; }
+.section-head .section-count { margin-left: auto; font: 500 12px/16px var(--font-sans); color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+.section-add { position: absolute; right: 2px; bottom: 4px; width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-subtle); }
+.section-add:hover { background: var(--surface-2); color: var(--text); }
+.inline-empty { padding: 4px 8px; font: var(--type-small); color: var(--text-muted); }
+.inline-empty button { color: var(--link, var(--accent)); font: inherit; }
+
+/* A channel (ChannelRow): the # where a Bot's face would be, the name, who spoke last; the count of what's new. */
+.channel-row { display: flex; align-items: center; gap: 12px; padding: 4px 8px; min-height: 32px; border-radius: 10px; width: 100%; flex-shrink: 0; cursor: default; text-align: left; position: relative; }
+.channel-row:hover { background: var(--surface-2); }
+.channel-row.selected { background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); }
+.channel-row .hash { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; color: var(--text-subtle); }
+.channel-row.bold .hash, .channel-row.selected .hash { color: var(--text); }
+.channel-row .working-dot { position: absolute; right: 3px; bottom: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 2px var(--sidebar); }
+.channel-row .name { font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
+.channel-row.bold .name { font-weight: 600; color: var(--text); }
+.channel-row.selected .name { color: var(--text); }
+.channel-row .said { font: var(--type-small); color: var(--text-subtle); }
+.channel-row .said b { font-weight: 600; color: var(--text-muted); }
+.channel-row.bold .said, .channel-row.bold .said b { color: var(--text); }
+.channel-row .said.waiting { color: var(--warning); }
+.count-badge { min-width: 18px; height: 18px; padding: 0 6px; border-radius: 999px; background: var(--unread); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center;
+  font: 600 12px/1 var(--font-sans); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.count-badge.attention { background: var(--warning); color: var(--bg); }
+
+/* The DMs: recent faces on top, the filters, the rows newest first (SidebarDMs.swift). */
+.dm-tiles { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 8px 4px 4px; flex-shrink: 0; }
+.dm-tiles::-webkit-scrollbar { display: none; }
+.dm-tile { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 56px; flex-shrink: 0; }
+.dm-tile .face-wrap { position: relative; transition: transform var(--fast) ease-out; }
+.dm-tile:hover .face-wrap { transform: scale(1.04); }
+.dm-tile .name { width: 56px; text-align: center; font: 400 12px/16px var(--font-sans); color: var(--text); }
+.dm-tile.hot .name { font-weight: 600; }
+.dm-tile .dot { position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 50%; background: var(--unread); box-shadow: 0 0 0 2px var(--bg); }
+.dm-tile .ask { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; border-radius: 50%; background: var(--warning); color: var(--bg); box-shadow: 0 0 0 2px var(--bg);
+  display: flex; align-items: center; justify-content: center; font: 900 9px/1 var(--font-sans); }
+.dm-face { display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; background: var(--surface-2); color: var(--text-muted);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--text) 8%, transparent); }
+.dm-face img { width: 100%; height: 100%; object-fit: cover; }
+.dm-face .initials { font: 600 12px/1 ui-rounded, var(--font-sans); color: var(--text); }
+.dm-pills { display: flex; gap: 4px; padding: 8px 4px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+.dm-pills::-webkit-scrollbar { display: none; }
+.dm-pill { height: 26px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
+  font: 500 13px/18px var(--font-sans); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+.dm-pill b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.dm-pill.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.dm-row { display: flex; align-items: center; gap: 8px; padding: 6px 6px; border-radius: 10px; width: 100%; text-align: left; flex-shrink: 0; }
+.dm-row:hover { background: color-mix(in srgb, var(--surface-hover) 60%, transparent); }
+.dm-row.selected { background: var(--surface-2); }
+.dm-row .name { font: 500 14px/20px var(--font-sans); color: var(--text); }
+.dm-row.hot .name { font-weight: 600; }
+.dm-row .said { font: var(--type-small); color: var(--text-muted); }
+.dm-row.unread .said { color: var(--text); }
+.dm-row .said.waiting { color: var(--warning); }
+.dm-row .count-badge { min-width: 18px; height: 16px; padding: 0 5px; font-size: 10px; font-weight: 700; }
+
+/* Novo servidor / Editar servidor (ServerFormFields). */
+.server-form-tile { position: relative; flex-shrink: 0; border-radius: 17px; }
+.server-form-tile.dropping { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.server-form-tile .pen { position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border);
+  display: flex; align-items: center; justify-content: center; color: var(--text); }
+.hue-picker { display: grid; grid-template-columns: repeat(12, minmax(24px, 32px)); gap: 2px; }
+.hue-swatch { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.hue-swatch span { width: 20px; height: 20px; border-radius: 50%; }
+.hue-swatch.on { box-shadow: inset 0 0 0 2px var(--text); }
+.server-about { width: 100%; height: 88px; resize: none; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: var(--type-body); outline: none; }
+.server-about:focus { border-color: var(--accent); }

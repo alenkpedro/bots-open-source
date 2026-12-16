@@ -1,0 +1,76 @@
+.sidebar { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+/* What the list or the rail shows; after a switch it comes in from the side it grows toward (Sidebar.tsx). */
+.sidebar-mode { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sidebar-mode.switched { animation: sidebar-mode-in var(--base) var(--ease-out); }
+@keyframes sidebar-mode-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.sidebar-top { height: 52px; flex-shrink: 0; display: flex; align-items: center; padding: 0 8px; margin-bottom: 12px; }
+:root:not(.mac) .sidebar-top { padding-left: 8px; }
+.sidebar-list-wrap { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
+.sidebar-scroll { flex: 1; overflow-y: auto; padding: 0 8px; }
+.sidebar-list { display: flex; flex-direction: column; gap: 2px; min-height: 100%; }
+.bot-row { height: 56px; padding: 0 8px; border-radius: 10px; display: flex; align-items: center; gap: 10px; width: 100%; flex-shrink: 0; cursor: default; }
+/* Hover one step, the open row two: hover was surface on the sidebar, 1.03:1 in light (Mac's BotRow, 10/11). */
+.bot-row:hover { background: var(--surface-2); }
+.bot-row.selected { background: var(--surface-hover); }
+.unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--unread); flex-shrink: 0; }
+.sidebar-bottom { padding: 12px 14px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.account-btn { border-radius: 50%; transition: transform var(--base) var(--spring); flex-shrink: 0; }
+.account-btn:hover { transform: scale(1.06); box-shadow: 0 0 0 2px var(--sidebar), 0 0 0 4px color-mix(in srgb, var(--text) 35%, transparent); }
+.account-btn:active { transform: scale(0.9); }
+.connect-apps { flex: 1; min-width: 0; height: 35px; border-radius: 999px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; color: var(--text); }
+.connect-apps:hover { background: var(--surface-2); }
+.logo-fan { display: inline-flex; align-items: center; transition: gap var(--slow) var(--spring); }
+.logo-tile { display: inline-flex; padding: 1.5px; border-radius: 5.5px; background: inherit; transition: transform var(--slow) var(--spring); position: relative; }
+.connect-apps .logo-tile { background: var(--surface); }
+.connect-apps:hover .logo-tile { background: var(--surface-2); }
+.rail-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rail-item { position: relative; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rail-item:hover { background: var(--surface-2); }
+.rail-item.selected { background: var(--surface-hover); }
+.sidebar-focus { gap: 4px; padding: 0 12px 4px; }
+.conv-row-wrap { position: relative; }
+.brain-logo { display: inline-flex; flex-shrink: 0; border-radius: 4px; }
+.brain-logo:hover { opacity: 0.8; }
+
+/* 1.2 (SidebarView.swift): pinned tiles, the filter chips, sections that fold, the unread pills, picking several. */
+.pinned-grid { display: grid; gap: 4px; padding: 8px 0 4px; }
+.pinned-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 4px; border-radius: var(--r-lg); min-width: 0; }
+.pinned-tile:hover { background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.pinned-tile.selected { background: var(--surface-2); }
+.pinned-tile .t-caption { font-weight: 500; }
+/* A pinned Bot's role, in a soft pill under its name (Alex, 29/10, after Grok's Bots). */
+.pinned-tile .pinned-tag { font-weight: 400; color: var(--text-muted); max-width: 100%; padding: 2px 7px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text-subtle) 16%, transparent); }
+.filter-chips { display: flex; gap: 6px; padding: 8px 4px; justify-content: center; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+.filter-chips::-webkit-scrollbar { display: none; }
+.filter-chip { height: 26px; padding: 0 10px; border-radius: 999px; font: 400 12px/16px var(--font-sans); background: var(--surface-2); color: var(--text); white-space: nowrap; flex-shrink: 0; transition: background var(--base) var(--spring), color var(--fast); }
+.filter-chip.on { background: var(--text); color: var(--bg); font-weight: 600; }
+/* A folder a Bot is being dragged over (Alex, 30/10). */
+.list-drop { border-radius: 8px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.list-section { display: flex; align-items: center; gap: 2px; padding: 8px 8px 2px; font: 600 12px/16px var(--font-sans); color: var(--text-subtle); text-align: left; width: 100%; }
+.unread-pill { position: absolute; left: 50%; transform: translateX(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 10px; border-radius: 999px;
+  background: var(--unread); color: var(--on-accent); font: 600 12px/16px var(--font-sans); white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,0.25); animation: fade-in var(--fast) ease-out; }
+.unread-pill.up { top: 4px; }
+.unread-pill.down { bottom: 4px; }
+/* "Precisa de atenção": the one "esperando você" look everywhere, warning with the background's ink
+   (5.9:1 light, 10.8:1 dark; white on amber was the odd one out, 10/11). */
+.unread-pill.attention { background: var(--warning); color: var(--bg); }
+.sidebar-bulk { gap: 8px; padding: 8px 16px 0; animation: bulk-up 260ms var(--spring); }
+.bulk-row .bot-row { background: transparent; }
+.bulk-row:not(.picked) .bot-row:hover { background: var(--surface-2); }
+.bulk-row:not(.picked) .bot-row.selected { background: var(--surface-hover); }
+.sidebar-bottom { padding: 16px 18px; }
+/* "Atualizar" keeps a 32 px place and opens over its left neighbour, never pushing it (Alex's video, 20/10);
+   a beat before it closes, so a pointer standing still doesn't make it open and shut. */
+.update-slot { position: relative; width: 32px; height: 32px; flex-shrink: 0; z-index: 1; }
+.update-slot:empty { display: none; }
+.update-slot .update-button { position: absolute; right: 0; top: 0; }
+.update-slot .update-button:not(:hover), .update-slot .update-button:not(:hover) .update-button-label { transition-delay: 150ms; }
+.rail-tip { position: fixed; transform: translateY(-50%); z-index: 80; pointer-events: none; max-width: 280px; padding: 8px 12px 8px 12px; display: flex; flex-direction: column; gap: 3px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-pop); animation: fade-in var(--fast) ease-out; margin-left: 7px; }
+.rail-tip::before { content: ""; position: absolute; left: -7px; top: 50%; transform: translateY(-50%); border: 7px solid transparent; border-left: 0; border-right-color: var(--border); }
+
+/* Signed out, a new version ready: a bar on top of the sign-in (SignedOutUpdate, Alex 29/10). */
+.signed-out-update { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 50; gap: 10px; align-items: center;
+  padding: 6px 6px 6px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow-pop); white-space: nowrap; }

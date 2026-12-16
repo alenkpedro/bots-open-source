@@ -1,0 +1,10 @@
+{
+  "name": "botd-seal",
+  "private": true,
+  "type": "module",
+  "description": "Builds the sealed botd the apps ship (seal.mjs). Its own lockfile, so botd's stays the same.",
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "javascript-obfuscator": "5.9.0"
+  }
+}

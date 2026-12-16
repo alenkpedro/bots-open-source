@@ -1,0 +1,181 @@
+/* BotButtonStyle: always a capsule. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; white-space: nowrap; transition: background var(--fast) ease-out, opacity var(--fast) ease-out; flex-shrink: 0; }
+.btn-sm { height: 24px; padding: 0 8px; font: var(--type-small); }
+.btn-md { height: 32px; padding: 0 12px; font: var(--type-callout); }
+.btn-wide { width: 100%; }
+.btn-primary { background: var(--accent-fill); color: var(--accent-on-fill); }
+.btn-secondary { background: var(--surface-2); color: var(--text); }
+.btn-ghost { background: transparent; color: var(--text-muted); }
+.btn-danger { background: var(--danger); color: var(--on-danger); }
+.btn-destructive.btn-ghost { color: var(--danger); }
+.btn:not(:disabled):active { opacity: 0.8; }
+.btn-ghost:not(:disabled):hover { background: color-mix(in srgb, var(--surface-hover) 60%, transparent); }
+.btn-ghost:not(:disabled):active { background: var(--surface-hover); opacity: 1; }
+.btn:disabled { opacity: 0.45; }
+.btn-loading { opacity: 1 !important; }
+.btn-loading .btn-label { color: transparent; }
+.btn-spinner { position: absolute; }
+
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface-2); flex-shrink: 0; transition: background var(--fast) ease-out, transform var(--fast) ease-out, opacity var(--fast) ease-out; }
+.icon-btn:not(:disabled):hover { background: var(--surface-hover); }
+/* A press you can see the moment it happens (Interactions.swift PressableStyle): a little smaller and dimmer while held. */
+.icon-btn:not(:disabled):active { transform: scale(0.94); opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) { .icon-btn:not(:disabled):active { transform: none; } }
+.icon-btn-filled { background: var(--accent-fill) !important; color: var(--accent-on-fill) !important; }
+.icon-btn-filled:not(:disabled):hover { filter: brightness(1.05); }
+.icon-btn:disabled { opacity: 0.45; }
+
+.spinner { display: inline-block; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; animation: spin 0.8s linear infinite; flex-shrink: 0; }
+
+.overlay-dim { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 50; animation: fade-in var(--fast) ease-out; padding: 20px; }
+/* At most the room the dim leaves: on Windows it starts below the title bar (base.css), and a taller sheet
+   went up under it in a window that isn't full screen, where the bar took the clicks on its X (a tester, 29/10). */
+.overlay-sheet { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-modal); max-width: calc(100vw - 40px); max-height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  animation: pop-in var(--base) var(--ease-out); } /* the biggest sheets came in with the least: now the same pop as the small dialogs (Overlay.swift) */
+.overlay-close { position: absolute; top: 12px; right: 12px; z-index: 2; }
+
+.dialog-dim { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 60; animation: fade-in var(--fast) ease-out; }
+.dialog-card { position: relative; background: var(--surface); border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); border-radius: 18px; box-shadow: var(--shadow-modal); padding: 20px; animation: pop-in var(--base) var(--ease-out); max-height: calc(100% - 40px); overflow: auto; }
+.dialog-card.confirm { border-radius: 14px; }
+.dialog-close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); border-radius: 50%; }
+.dialog-close:hover { background: var(--surface-2); }
+/* Leaving (kit.tsx useExit): the dim fades out in --fast and its card goes back to the size it popped in from; on the
+   way out nothing in it takes a click. */
+.overlay-dim[data-closing], .dialog-dim[data-closing] { animation: fade-out var(--fast) ease-out forwards; pointer-events: none; }
+.overlay-dim[data-closing] > *, .dialog-dim[data-closing] > * { animation: shrink-out var(--fast) ease-out forwards; }
+/* A dialog's card holds the keyboard when it opens (useDialogFocus); the ring belongs to the controls inside it. */
+.overlay-sheet:focus-visible, .dialog-card:focus-visible, .sk-modal:focus-visible, .create-sheet:focus-visible { outline: none; }
+
+.banner { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--surface); border-radius: 10px; }
+
+.toggle { width: 32px; height: 18px; border-radius: 99px; background: rgba(0,0,0,0.09); position: relative; transition: background var(--fast) ease-out; flex-shrink: 0; }
+[data-theme="dark"] .toggle { background: rgba(255,255,255,0.15); }
+.toggle-knob { position: absolute; top: 1px; left: 1px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.3); transition: transform var(--base) var(--spring); }
+.toggle.on .toggle-knob { transform: translateX(14px); }
+.toggle:disabled { opacity: 0.45; }
+
+.segtab { height: 24px; border-radius: 999px; font: var(--type-small); color: var(--text-muted); transition: background var(--base) var(--spring), color var(--fast); }
+.segtab.on { background: var(--surface-2); color: var(--text); }
+.segtab:not(.on):hover { color: var(--text); }
+
+.segmented { display: inline-flex; background: var(--surface-2); border-radius: 7px; padding: 2px; gap: 2px; }
+.segmented button { flex: 1; height: 22px; padding: 0 10px; border-radius: 5px; font: var(--type-small); color: var(--text); white-space: nowrap; }
+.segmented button.on { background: var(--bg); box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+
+.chip { padding: 0 10px; border-radius: 999px; font: var(--type-small); background: var(--surface-2); color: var(--text-muted); white-space: nowrap; }
+.chip.on { background: var(--text); color: var(--bg); }
+
+.choice { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: 6px; color: var(--text); }
+.choice:hover:not(:disabled) { background: var(--surface-hover); }
+
+.popover-catch { position: fixed; inset: 0; z-index: 70; }
+.popover { position: fixed; animation: pop-in var(--fast) var(--ease-out); transform-origin: top left; }
+.popover-catch[data-closing] { pointer-events: none; }
+.popover-catch[data-closing] > * { animation: pop-out var(--fast) ease-out forwards; }
+/* the app menu only fades: a transform on it would move an open submenu, which is fixed to the window */
+.popover-catch[data-closing] > .app-menu { animation: fade-out var(--fast) ease-out forwards; }
+
+.menu-card { min-width: 240px; padding: 2px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); border-radius: 14px; box-shadow: var(--shadow-pop); }
+.menu-row { width: 100%; height: 38px; padding: 0 8px; border-radius: 10px; display: flex; align-items: center; gap: 0; font: var(--type-body); color: var(--text); text-align: left; }
+.menu-row:hover:not(:disabled), .menu-row.hover { background: var(--surface-2); }
+.menu-row:disabled { opacity: 0.45; }
+.menu-row.destructive { color: var(--danger); }
+.menu-row .menu-icon { width: 22px; display: inline-flex; color: var(--text-muted); }
+.menu-row.destructive .menu-icon { color: var(--danger); }
+.menu-divider { height: 1px; background: var(--border); margin: 2px 8px; }
+
+.settings-card { background: var(--surface); border-radius: 14px; border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); padding: 4px 0; display: flex; flex-direction: column; gap: 2px; }
+.settings-row { display: flex; align-items: center; gap: 16px; padding: 8px 12px; }
+
+.sidetab { width: 100%; height: 30px; padding: 0 8px; border-radius: 6px; display: flex; align-items: center; gap: 6px; color: var(--text-muted); text-align: left; }
+.sidetab:hover { background: var(--surface-hover); }
+.sidetab.on { background: var(--surface-2); color: var(--text); }
+
+.field { height: 32px; padding: 0 10px; border-radius: 8px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--border-input) 50%, transparent); color: var(--text); width: 100%; font: var(--type-body); }
+.field:focus { border-color: var(--focus); }
+textarea.field { height: auto; padding: 8px 10px; resize: none; line-height: 19px; }
+
+/* lg: the one big action of a screen (onboarding, What's new): 40 on Windows like the Mac, 17 semibold. */
+.btn-lg { height: 40px; padding: 0 24px; font: 600 17px/22px var(--font-sans); }
+
+/* The liquid switch (Interactions.swift): green when on; the knob stretches 1.45× on the way. */
+.toggle { background: var(--surface-hover); }
+.toggle.on { background: var(--success); }
+.toggle-sm { width: 32px; height: 18px; }
+.toggle-md { width: 40px; height: 22px; }
+.toggle .toggle-knob { top: 2px; left: 2px; height: calc(100% - 4px); width: 14px; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  transition: transform 420ms var(--bounce), width 160ms ease-out; }
+.toggle-md .toggle-knob { width: 18px; }
+.toggle-sm.on .toggle-knob { transform: translateX(14px); }
+.toggle-md.on .toggle-knob { transform: translateX(18px); }
+.toggle-sm.stretch .toggle-knob { width: 20px; }
+.toggle-md.stretch .toggle-knob { width: 26px; }
+.toggle-sm.on.stretch .toggle-knob { transform: translateX(8px); }
+.toggle-md.on.stretch .toggle-knob { transform: translateX(10px); }
+
+/* Card buttons (CardButtonStyle): radius 8, 32 high, sharing the card's width. */
+.card-buttons { display: flex; gap: 8px; }
+.card-btn { position: relative; flex: 1; min-width: 0; min-height: 32px; padding: 0 8px; border-radius: 8px; font: var(--type-callout); display: inline-flex; align-items: center; justify-content: center; transition: background var(--fast) ease-out, filter var(--fast) ease-out; }
+.card-btn-primary { background: var(--accent-fill); color: var(--accent-on-fill); }
+.card-btn-primary:not(:disabled):active, .card-btn-danger:not(:disabled):active { opacity: 0.8; }
+.card-btn-outline { color: var(--text); box-shadow: inset 0 0 0 1px var(--border-input); }
+.card-btn-text { color: var(--text-muted); }
+.card-btn-outline:not(:disabled):active, .card-btn-text:not(:disabled):active { background: var(--surface-hover); }
+.card-btn-danger { background: var(--danger); color: var(--on-danger); }
+/* The main answer that says no (dangerous approvals): the text colour filled, not the Bot's "go" colour (Buttons.swift). */
+.card-btn-neutral { background: var(--text); color: var(--bg); }
+.card-btn-neutral:not(:disabled):active { opacity: 0.8; }
+.card-btn:disabled { opacity: 0.45; }
+
+/* FloatingField: the hint rises into a label. */
+.floating-field { position: relative; height: 46px; padding: 0 8px; border-radius: var(--r-md); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); cursor: text; transition: box-shadow var(--fast); }
+.floating-field.focused { box-shadow: inset 0 0 0 1px var(--accent); }
+.floating-label { position: absolute; left: 8px; top: 15px; font: 400 14px/16px var(--font-sans); color: var(--text-subtle); pointer-events: none; transition: top 250ms var(--spring), font-size 250ms var(--spring), line-height 250ms var(--spring), color 250ms var(--spring); }
+.floating-field.up .floating-label { top: 6px; font: 500 12px/14px var(--font-sans); }
+.floating-field.focused .floating-label { color: var(--accent); }
+.floating-field input { position: absolute; left: 8px; right: 8px; bottom: 6px; height: 20px; border: 0; background: transparent; font: 400 14px/20px var(--font-sans); color: var(--text); }
+.floating-count { position: absolute; right: 8px; top: 7px; font: 400 10px/12px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-subtle); }
+
+/* 1.2 (Buttons.swift, Alex 20/10): rounded rectangles, not pills; primary in the Bot's bright colour with a label 4.5:1 or
+   more (--accent-button, 14/11: the deep shade made yellow a muddy olive that read as "esperando você"); off, every button is the same quiet grey with its text greyed out (a faded accent read
+   as a broken blue button). */
+.btn { border-radius: 8px; transition: background var(--fast) ease-out, color var(--fast) ease-out, opacity var(--fast) ease-out, filter var(--fast) ease-out; }
+.btn-sm { border-radius: 6px; }
+.btn-primary { background: var(--accent-button); color: var(--accent-on-button); font-weight: 600; }
+.btn-danger { font-weight: 600; }
+.btn:disabled { opacity: 1; background: var(--surface-2); color: var(--text-subtle); }
+.btn-ghost:disabled { background: transparent; }
+.btn-loading:disabled { color: inherit; }
+.btn-primary.btn-loading { background: var(--accent-button); }
+.btn-danger.btn-loading { background: var(--danger); }
+.icon-btn-filled { background: var(--accent-bubble) !important; color: var(--accent-on-bubble) !important; }
+/* Off (Enviar with nothing written), it is the same quiet grey as every button, not the colour at 45%. */
+.icon-btn-filled:disabled { background: var(--surface-2) !important; color: var(--text-subtle) !important; opacity: 1; }
+.card-btn-primary { background: var(--accent-button); color: var(--accent-on-button); }
+.card-btn:disabled { opacity: 1; color: var(--text-subtle); }
+.card-btn-primary:disabled, .card-btn-danger:disabled { background: var(--surface-2); }
+/* Filled buttons answer the pointer, as Windows' own do (decided 10/11; the Mac's don't): a touch brighter. The
+   outlined one fills a little. */
+.btn-primary:not(:disabled):hover, .btn-danger:not(:disabled):hover,
+.card-btn-primary:not(:disabled):hover, .card-btn-danger:not(:disabled):hover, .card-btn-neutral:not(:disabled):hover { filter: brightness(1.08); }
+.card-btn-outline:not(:disabled):hover { background: var(--surface); }
+
+/* FloatingField: the input border at rest, the focus ring while typing (same edge as TextBox). */
+.floating-field { box-shadow: inset 0 0 0 1px var(--border-input); }
+.floating-field.focused { box-shadow: inset 0 0 0 2px var(--focus); }
+.floating-field input.mono { font: 400 13px/20px var(--font-mono); }
+
+/* SideTab (Overlay.swift): the icon in the accent when open, the name in the body size. */
+.sidetab { color: var(--text); }
+.sidetab .t-small { font: var(--type-body); }
+.sidetab.on .t-small { font-weight: 500; }
+.sidetab > span:first-child { color: var(--text-muted); }
+.sidetab.on > span:first-child { color: var(--accent); }
+
+/* A light sweeping over a working Bot's line (BotThinking.swift shimmer, 2.4 s): the text's own colour with a brighter band.
+   In 30 steps, not every frame: a clipped-to-text background repaints the text each time it moves (the Mac dropped
+   the smooth one for costing a quarter of the CPU; 10/11). Same for the two below. */
+.shimmer { background-image: linear-gradient(100deg, currentColor 40%, color-mix(in srgb, currentColor 35%, white) 50%, currentColor 60%);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.4s steps(30) infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .shimmer { animation: none; -webkit-text-fill-color: currentColor; background: none; } }

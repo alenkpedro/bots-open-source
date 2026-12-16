@@ -1,0 +1,116 @@
+/* Ajustes (SettingsView.swift): pages on the left, scrolling cards on the right. */
+.settings-shell { display: flex; flex: 1; min-height: 0; height: 100%; }
+.settings-side { width: 190px; flex-shrink: 0; background: var(--sidebar); padding: 16px 8px 8px; display: flex; flex-direction: column; gap: 2px; }
+.settings-scroll { flex: 1; min-width: 0; overflow-y: auto; }
+/* The scroll bar starts below the window's X, instead of running under it. */
+.settings-scroll::-webkit-scrollbar-track { margin-top: 56px; }
+.settings-content { padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+.settings-page-title { font: var(--type-title); color: var(--text); margin-bottom: 2px; }
+
+.settings-pad { padding: 4px 12px; }
+.settings-note { padding: 0 12px 4px; }
+
+.settings-stat { flex: 1; min-width: 0; padding: 12px; background: var(--surface); border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); display: flex; flex-direction: column; gap: 2px; }
+.settings-stat-value { font: 600 26px/32px var(--font-sans); color: var(--text); font-variant-numeric: tabular-nums; }
+
+.settings-textarea { width: 100%; min-height: 70px; padding: 8px; border-radius: var(--r-sm); background: transparent; color: var(--text); font: var(--type-small); border: 1px solid color-mix(in srgb, var(--border-input) 60%, transparent); resize: vertical; }
+.settings-textarea:focus { border-color: var(--focus); outline: none; }
+.settings-textarea::placeholder { color: var(--text-subtle); }
+
+.rule-row { display: flex; align-items: center; height: 28px; padding: 0 8px; border-radius: var(--r-sm); background: var(--surface-2); }
+.rule-text { font: 400 12px/16px var(--font-mono); color: var(--text); }
+.rule-remove { display: inline-flex; color: var(--text-muted); border-radius: 50%; }
+.rule-remove:hover { color: var(--text); }
+.rule-field { flex: 1; height: 28px; padding: 0 8px; border-radius: var(--r-sm); background: transparent; color: var(--text); font: 400 12px/16px var(--font-mono); border: 1px solid color-mix(in srgb, var(--border-input) 60%, transparent); }
+.rule-field:focus { border-color: var(--focus); outline: none; }
+.rule-field::placeholder { color: var(--text-subtle); }
+
+.settings-check { display: flex; align-items: flex-start; gap: 8px; color: var(--text); cursor: default; }
+.settings-check input { margin: 2px 0 0; accent-color: var(--system-accent); width: 14px; height: 14px; flex-shrink: 0; }
+
+/* RecoveryCodeView: 14 groups of 4, monospaced, in a 4-column grid. */
+.recovery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.recovery-cell { text-align: center; padding: 6px 0; border-radius: var(--r-sm); background: var(--surface); font: 600 15px/19px var(--font-mono); color: var(--text); }
+.dialog-card .recovery-cell { background: var(--surface-2); }
+
+.e2e-qr { padding: 12px; background: #fff; border-radius: var(--r-lg); line-height: 0; }
+.e2e-qr img { image-rendering: pixelated; display: block; }
+
+/* 0.9.7 redesign: the status card on Conta, the grouped side column, the 4-mode options and the
+   browser-logins site list. */
+.settings-side-grouped { padding: 12px 8px 8px; gap: 0; }
+.settings-side-badge { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); min-width: 16px; height: 16px; padding: 0 5px; border-radius: 999px; background: var(--warning); color: var(--bg); font: 700 11px/16px var(--font-sans); text-align: center; pointer-events: none; }
+
+.status-card { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--surface); border-radius: 14px; border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+.status-icon { position: relative; width: 40px; height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--surface-2); border-radius: 10px; }
+.status-dot { position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--surface); }
+
+.mode-option { display: flex; align-items: flex-start; gap: 12px; padding: 8px 12px; text-align: left; width: 100%; }
+.mode-option:hover { background: var(--surface-hover); }
+
+.bl-sites { max-height: 280px; overflow-y: auto; border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); border-radius: 10px; background: var(--surface); }
+.bl-site { display: flex; align-items: center; gap: 8px; padding: 6px 10px; cursor: default; color: var(--text); }
+.bl-site:not(:last-child) { border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent); }
+.bl-site input { width: 15px; height: 15px; margin: 0; accent-color: var(--system-accent); flex-shrink: 0; }
+
+/* 1.2 (SettingsView.swift redone 25/10): the column in groups with the advanced switch at its foot, the page on
+   a lighter canvas with white cards (ui/SettingsKit.tsx), and the pieces of the new pages. */
+.st-side { width: 200px; padding: 16px 8px 8px; gap: 0; }
+.st-side-group { font: 600 12px/16px var(--font-sans); color: var(--text-subtle); padding: 0 8px 2px; }
+.st-advanced { gap: 6px; padding: 0 8px 2px; }
+.st-canvas { background: var(--settings-canvas); }
+.st-content { padding: 36px 40px 32px; display: flex; flex-direction: column; gap: 24px; max-width: 760px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.st-flow { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-check { display: flex; align-items: center; gap: 8px; color: var(--text); cursor: default; padding: 2px 0; }
+.st-check input { width: 14px; height: 14px; margin: 0; accent-color: var(--system-accent); flex-shrink: 0; }
+.st-money { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px; border-radius: var(--r-sm); background: var(--surface-2); }
+.st-money:focus-within { box-shadow: inset 0 0 0 1px var(--focus); }
+.st-money input { width: 64px; text-align: right; background: transparent; border: 0; outline: none; color: var(--text); font: var(--type-body); font-variant-numeric: tabular-nums; }
+.st-bar { display: block; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; min-width: 40px; }
+.st-bar > span { display: block; height: 100%; border-radius: 999px; transition: width var(--base) var(--ease-out); }
+.st-soon { padding: 2px 7px; border-radius: 999px; background: var(--surface); color: var(--text-muted); }
+.st-more, .st-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 26px; border-radius: 6px; flex-shrink: 0; }
+.st-more:hover, .st-icon-btn:hover { background: var(--surface-hover); }
+.st-hair-below { border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+.st-key-dot { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: color-mix(in srgb, var(--warning) 14%, transparent); }
+.st-add-row { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 0 16px; font: 500 13px/19px var(--font-sans); color: var(--link); text-align: left; }
+.st-add-row:hover { background: color-mix(in srgb, var(--surface-hover) 50%, transparent); }
+
+/* O que podem fazer › Suas regras. */
+.st-tab { display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--surface); color: var(--text); font: var(--type-small); }
+.st-tab.on { background: var(--text); color: var(--bg); }
+.st-tab-n { color: var(--text-subtle); }
+.st-tab.on .st-tab-n { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.st-rule { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px; border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+.st-rule-cmd { font: 400 12px/16px var(--font-mono); color: var(--text); padding: 2px 6px; border-radius: 5px; background: var(--surface); min-width: 0; }
+.st-rule-remove { display: none; width: 20px; height: 20px; align-items: center; justify-content: center; color: var(--text-muted); border-radius: 50%; }
+.st-rule:hover .st-rule-kind { display: none; }
+.st-rule:hover .st-rule-remove, .st-rule:focus-within .st-rule-remove { display: inline-flex; }
+.st-perbot { padding: 2px 0; border-radius: var(--r-md); background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+.st-ruleline { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: var(--r-sm); }
+.st-ruleline:hover { background: color-mix(in srgb, var(--surface-hover) 60%, transparent); }
+.st-ruleline-tag { padding: 0 5px; height: 18px; line-height: 18px; border-radius: 999px; background: var(--surface-hover); color: var(--text-muted); white-space: nowrap; }
+.st-ruleline-remove { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; opacity: 0; }
+.st-ruleline:hover .st-ruleline-remove, .st-ruleline-remove:focus-visible { opacity: 1; }
+
+/* Cérebros: Atualizar becomes its own progress bar while the engine updates. */
+.st-progress-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 128px; height: 28px; padding: 0 12px;
+  border-radius: var(--r-sm); overflow: hidden; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.st-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 55%, transparent); transition: width 0.25s ease-out; }
+.st-progress-text { position: relative; font: 500 13px/19px var(--font-sans); color: var(--text); }
+
+/* Aparência › Tema: two little windows per theme (ThemeSwatch). */
+.st-swatch { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.st-swatch-box { display: flex; width: 52px; height: 34px; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--border); position: relative; }
+.st-swatch-box > span { flex: 1; display: flex; padding: 6px; }
+.st-swatch-box i { flex: 1; border-radius: 3px; }
+.st-swatch.on .st-swatch-box { box-shadow: 0 0 0 2px var(--accent); }
+.st-swatch-label { font: 400 12px/16px var(--font-sans); color: var(--text-muted); }
+.st-swatch.on .st-swatch-label { font-weight: 600; color: var(--accent); }
+
+/* Uso. */
+.st-stat { flex: 1; min-width: 0; padding: 16px; background: var(--settings-card); border-radius: 12px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 80%, transparent); display: flex; flex-direction: column; gap: 2px; }
+.st-stat-value { font: 700 24px/30px var(--font-sans); color: var(--text); font-variant-numeric: tabular-nums; }

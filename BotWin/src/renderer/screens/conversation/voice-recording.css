@@ -1,0 +1,9 @@
+/* Recording a voice message in the composer (Chat.swift VoiceRecordingStrip): where the text goes while it records. */
+.voice-rec { flex: 1; min-width: 0; min-height: 30px; display: flex; align-items: center; gap: 8px; padding-left: 4px; animation: fade-in var(--fast) ease-out; }
+.voice-rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); flex-shrink: 0; animation: voice-rec-blink 0.8s ease-in-out infinite alternate; }
+@keyframes voice-rec-blink { to { opacity: 0.35; } }
+.voice-rec-time { color: var(--danger); font-variant-numeric: tabular-nums; }
+.voice-rec-limit { color: var(--warning); white-space: nowrap; }
+.voice-rec-wave { flex: 1; min-width: 0; height: 22px; overflow: hidden; }
+.voice-rec-wave svg { display: block; }
+@media (prefers-reduced-motion: reduce) { .voice-rec-dot { animation: none; } }

@@ -1,0 +1,56 @@
+# Windows installer: one per architecture, installed per user (no administrator), like the Mac's
+# drag-to-Applications. Updates come from our own feed (src/main/features/updater.ts), not
+# electron-updater, so no publish config.
+appId: app.bots.windows
+productName: Bots
+copyright: Bots
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - "!**/*.map"
+extraResources:
+  - from: build/resources
+    to: .
+  - from: build/node/${arch}
+    to: runtime
+asar: true
+# The installed app runs only as itself (Alex, 26/10): no running it as plain Node, no NODE_OPTIONS or
+# --inspect to look inside, only the code in app.asar, and app.asar must match the hash in the .exe.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+# NSIS from the unified bundle: the old one's makensis for the Mac is Intel-only and won't start on Apple chips (25/10).
+toolsets:
+  nsis: "1.2.1"
+win:
+  target: nsis
+  icon: build/icon.ico
+  executableName: Bots
+  artifactName: Bots-${version}-Setup-${arch}.${ext}
+  # Unsigned for now; SmartScreen warns on first install until there's a code-signing certificate.
+  signAndEditExecutable: true
+nsis:
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  runAfterFinish: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Bots
+  deleteAppDataOnUninstall: false
+  installerIcon: build/icon.ico
+fileAssociations:
+  - ext: bots
+    name: Bots
+    description: Bot do Bots
+    role: Editor
+    icon: build/icon.ico
+protocols:
+  - name: Bots
+    schemes: [bots-app]

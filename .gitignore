@@ -1,0 +1,27 @@
+node_modules
+BotMac/build/
+BotMac/BotMac.xcodeproj/
+BotKitUI/.build/
+.DS_Store
+.env
+.env.*
+!.env.example
+replica/screens/
+replica/diffs/S05.png
+BotiOS/Resources/supabase.json
+BotMac/build-ios/
+replica/diffs/S10.png
+replica/diffs/S05-library.png
+replica/diffs/png/screens-*
+replica/diffs/png/S05-library-orig.png
+dist/
+
+# Local: Claude worktrees and settings, the Supabase CLI link, video renders and models
+.claude/worktrees/
+.claude/settings.local.json
+supabase/.temp/
+video/hyperframes/out/
+video/hyperframes/models/
+# A pasta das builds se chama build.noindex para o Spotlight e o Launchpad não listarem as cópias do app; BotMac/build é um atalho para ela.
+BotMac/build
+BotMac/build.noindex/

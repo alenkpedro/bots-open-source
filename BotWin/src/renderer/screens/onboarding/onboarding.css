@@ -1,0 +1,139 @@
+/* Search palette, small dialogs, updater, onboarding tour and What's new (spec/screens-2.md §17–§20,
+   spec/screens-3.md §20–§21). */
+
+/* ── Search palette (560 card on a light dim) ─────────────────────────────── */
+/* A light dim, not a blackout: the app stays readable behind the palette (Alex, 14/11; it was 72%). A bit more in
+   dark, where the palette's grey sits close to the window's. */
+.search-dim { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; animation: fade-in var(--fast) ease-out; }
+.search-card { width: 560px; max-width: calc(100vw - 32px); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-modal); display: flex; flex-direction: column; overflow: hidden; animation: pop-in var(--base) var(--ease-out); }
+.search-field { height: 44px; padding: 0 16px; gap: 8px; }
+.search-field input { flex: 1; min-width: 0; height: 100%; background: transparent; border: none; outline: none; font: var(--type-body); color: var(--text); }
+.search-field input::placeholder { color: var(--text-subtle); }
+.search-filters { gap: 4px; padding: 0 12px 8px; }
+.search-divider { height: 1px; background: var(--border); }
+.search-list { max-height: 440px; overflow-y: auto; padding: 8px; }
+.search-row { height: 46px; padding: 0 12px; gap: 12px; border-radius: 6px; cursor: default; }
+.search-row.on { background: var(--surface-2); }
+.search-row.short { height: 34px; }
+.search-section { font-weight: 600; color: var(--text-muted); padding: 10px 8px 2px; }
+.search-ask { height: 52px; padding: 0 10px; gap: 10px; border-radius: var(--r-lg); margin-bottom: 2px; cursor: default; transition: background var(--fast) ease-out; }
+.search-symbol { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+[data-theme="dark"] .search-dim { background: rgba(0,0,0,0.45); }
+.search-empty { padding: 24px; text-align: center; }
+
+/* ── Dialogs (About / iPhone / Import) ───────────────────────────────────── */
+.about { align-items: center; gap: 8px; padding: 12px 12px 8px; text-align: center; }
+.about-icon { width: 84px; height: 84px; display: block; }
+.about-icon-fallback { display: inline-flex; align-items: center; justify-content: center; border-radius: 19px; background: var(--surface-2); }
+.about-name { font: 600 24px/30px var(--font-sans); color: var(--text); }
+.outline-capsule { height: 32px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); font: 400 14px/20px var(--font-sans); color: var(--text); background: transparent; }
+.outline-capsule:hover { background: color-mix(in srgb, var(--surface-hover) 50%, transparent); }
+
+/* Bots no iPhone (PhoneQRDialog.swift, 14/11): the name on the ✕'s line, the modes as one control under it, then the
+   code on the left and the steps on the right with the buttons under them. */
+.phone-qr-dialog { padding: 22px 24px 24px; }
+.phone-qr-dialog .dialog-close { top: 22px; right: 22px; }
+.phone-qr { align-items: stretch; gap: 16px; }
+.phone-qr-title { font: 600 17px/28px var(--font-sans); color: var(--text); padding-right: 40px; }
+/* SegmentTabs(filled:): the tabs share the row on a track, the chosen one raised on it (white, a step lighter in dark). */
+.phone-qr .segmented { display: flex; width: 100%; border-radius: 10px; padding: 2px; }
+.phone-qr .segmented button { height: 26px; border-radius: 8px; font: var(--type-body); color: var(--text-muted); }
+.phone-qr .segmented button.on { background: #FFFFFF; color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+[data-theme="dark"] .phone-qr .segmented button.on { background: #404040; }
+.phone-qr .qr-card { display: flex; align-items: center; justify-content: center; padding: 12px; border-radius: 14px; }
+.phone-qr .qr-card.qr-empty { outline: none; }
+.phone-qr-steps { list-style: none; margin: 0; padding: 0; gap: 12px; }
+.phone-qr-steps li { gap: 8px; align-items: flex-start; }
+.phone-qr-step { width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  font: 600 11px/1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.phone-qr-step.done { color: var(--success); background: color-mix(in srgb, var(--success) 18%, transparent); }
+.qr-card { padding: 16px; background: #fff; border-radius: 14px; }
+.qr-card img { display: block; image-rendering: pixelated; }
+
+.import-bot { gap: 8px; padding: 4px; }
+.import-field { margin-top: 4px; height: 38px; padding: 0 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font: 400 14px/20px var(--font-sans); color: var(--text); outline: none; }
+.import-field::placeholder { color: var(--text-subtle); }
+.import-field:focus { border-color: var(--accent); }
+.import-field:disabled { opacity: 0.7; }
+.plain-link { gap: 6px; font: 400 13px/18px var(--font-sans); color: var(--text-muted); background: none; }
+.plain-link:hover:not(:disabled) { color: var(--text); }
+.plain-link:disabled { opacity: 0.45; }
+
+/* ── Updater ─────────────────────────────────────────────────────────────── */
+.update-dialog { gap: 8px; padding: 4px; animation: fade-in var(--fast) ease-out; }
+.update-dialog .t-body.muted { padding-right: 16px; }
+.update-buttons { gap: 12px; margin-top: 8px; }
+.update-buttons .btn { flex: 1; }
+.linear-progress { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+.linear-progress span { display: block; height: 100%; background: var(--system-accent); border-radius: 2px; transition: width var(--base) ease-out; }
+
+.update-button { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); flex-shrink: 0; overflow: hidden;
+  animation: update-pop 0.5s var(--bounce) 0.2s both; transition: padding var(--slow) var(--spring); }
+.update-button-label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font: var(--type-callout); transition: max-width var(--slow) var(--spring), opacity var(--fast) ease-out, margin var(--slow) var(--spring); }
+.update-button:hover { padding: 0 16px; }
+.update-button:hover .update-button-label { max-width: 90px; opacity: 1; margin-left: 8px; }
+@keyframes update-pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ── Onboarding tour (full window, over everything) ──────────────────────── */
+.tour-screen { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: flex; align-items: center; justify-content: center; animation: fade-in var(--fast) ease-out; }
+.tour-drag { position: absolute; left: 0; right: 0; top: 0; height: 52px; }
+.tour { width: 100%; max-width: 520px; padding: 32px 48px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.tour-illustration { height: 240px; width: 100%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; animation: tour-in 0.45s var(--spring) both; }
+.tour-text { gap: 12px; align-items: center; animation: fade-in 0.3s ease-out both; }
+.tour-title { font: 700 32px/38px var(--font-sans); letter-spacing: -0.5px; color: var(--text); }
+.tour-body { font: 400 17px/23px var(--font-sans); color: var(--text-muted); max-width: 420px; }
+@keyframes tour-in { from { transform: translateX(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+.tour-buttons { gap: 4px; align-items: center; margin-top: 12px; }
+
+.tour-cast { position: relative; width: 340px; height: 230px; }
+.tour-cast-member { position: absolute; left: 50%; top: 50%; transition: opacity 0.5s ease-out, transform 0.5s var(--bounce-soft); }
+
+.tour-notes { width: 100%; max-width: 360px; gap: 8px; align-items: center; animation: tour-note-in 0.55s var(--bounce-soft) 0.15s both; }
+.tour-note { width: 100%; align-items: flex-start; gap: 8px; padding: 12px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-pop); text-align: left; }
+.tour-note.back { transform: scale(0.95); opacity: 0.65; }
+.tour-note-icon { width: 38px; height: 38px; border-radius: 9px; background: #171717; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tour-note-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@keyframes tour-note-in { from { transform: translateY(-50px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ── What's new (WhatsNewView): the cast on top, the items in one card ───── */
+.whats-new { min-height: 0; flex: 1 1 auto; background: var(--bg); }
+.whats-new-head { align-items: center; gap: 4px; padding: 48px 32px 24px; text-align: center; flex-shrink: 0; }
+.whats-new-cast { align-items: flex-start; padding-bottom: 12px; }
+.whats-new-title { font: 700 30px/36px var(--font-sans); letter-spacing: -0.4px; color: var(--text); }
+.whats-new-scroll { overflow-y: auto; min-height: 0; flex: 0 1 auto; padding: 0 24px; }
+.whats-new-list { max-width: 500px; margin: 0 auto; background: var(--surface); border-radius: 20px; }
+.whats-new-item { align-items: flex-start; gap: 12px; padding: 12px; position: relative; }
+.whats-new-item + .whats-new-item::before { content: ""; position: absolute; top: 0; left: 58px; right: 0; height: 1px; background: var(--border); }
+.whats-new-tile { width: 34px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.whats-new-foot { display: flex; justify-content: center; padding: 24px 32px; flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-illustration, .tour-notes, .update-button { animation: none; }
+}
+
+/* ── The tray's small window (MenuBarPanel) ──────────────────────────────── */
+.tray-body { background: var(--auth-card, var(--surface)); overflow: hidden; }
+.tray-panel { height: 100vh; overflow-y: auto; padding: 12px; gap: 8px; background: var(--auth-card, var(--surface)); }
+.tray-divider { height: 1px; background: var(--border); margin: 4px 0; }
+.tray-row { gap: 4px; padding: 4px; border-radius: 8px; background: color-mix(in srgb, var(--text) 4%, transparent); }
+.tray-row-head { align-items: flex-start; gap: 8px; width: 100%; }
+.tray-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tray-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tray-command { font-size: 11px; line-height: 14px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; user-select: text; }
+.tray-option { width: 100%; text-align: left; padding: 4px 8px; border-radius: 6px; background: var(--surface-2); font: var(--type-small); color: var(--text); }
+.tray-option:hover { background: var(--surface-hover); }
+.tray-field { height: 26px; font: var(--type-small); border-radius: 6px; }
+
+/* Ajustes › Atualizações › Todas as versões (ReleaseHistory): one card per version, the newest open. */
+.release-card { background: var(--surface); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent); }
+.release-card-head { gap: 8px; width: 100%; padding: 8px 16px; text-align: left; }
+.release-this { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); padding: 2px 6px; border-radius: 999px; }
+/* Bots no iPhone › Entrar before a code exists: its empty place, the same size (PhoneQRDialog.swift). */
+.qr-card.qr-empty { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); outline: 1px dashed var(--border); outline-offset: -1px; }
+
+/* Atalhos de teclado: one key, as printed on the keyboard (ShortcutsDialog.swift Keycap). */
+.keycap {
+  font: inherit; font-size: var(--t-small, 12px); font-weight: 500; color: var(--text-muted);
+  min-width: 24px; height: 22px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-2); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); border-radius: var(--radius-sm, 6px);
+}

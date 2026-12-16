@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Seu código para entrar no Bots</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    body, .page { background: #101010 !important; }
+    .card { background: #1c1c1c !important; border-color: #2e2e2e !important; }
+    .text { color: #ececec !important; }
+    .muted { color: #a3a3a3 !important; }
+    .code { background: #262626 !important; color: #ececec !important; border-color: #333333 !important; }
+    .btn { background: #7aa2ff !important; }
+    .btn a { color: #0b0f1a !important; }
+    .rule { border-color: #2e2e2e !important; }
+    .link { color: #8fb0ff !important; }
+  }
+  @media (max-width: 480px) {
+    .card-pad { padding: 32px 24px !important; }
+    .code { font-size: 30px !important; letter-spacing: 8px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Seu código é {{ .Token }}. Use no Bots ou toque no botão para entrar.</div>
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f5;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+      <table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;background:#ffffff;border:1px solid #e2e2e2;border-radius:20px;">
+        <tr>
+          <td class="card-pad" align="center" style="padding:44px 40px 36px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+
+            <!-- O ícone do app, hospedado no site do Bots -->
+            <img src="https://updates.example.invalid/updates/icon.png" width="80" height="80" alt="Bots" style="display:block;margin:0 auto 24px;width:80px;height:80px;border:0;">
+
+            <h1 class="text" style="margin:0 0 10px;font-size:24px;line-height:30px;font-weight:600;color:#171717;letter-spacing:-0.3px;">Seu código para entrar</h1>
+            <p class="muted" style="margin:0 0 28px;font-size:15px;line-height:22px;color:#555555;">Cole no Bots para entrar como<br><span class="text" style="color:#171717;">{{ .Email }}</span></p>
+
+            <div class="code" style="margin:0 0 28px;padding:18px 12px;background:#f2f2f2;border:1px solid #e2e2e2;border-radius:14px;font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace;font-size:34px;line-height:40px;font-weight:600;letter-spacing:10px;color:#171717;text-align:center;">{{ .Token }}</div>
+
+            <p class="muted" style="margin:0 0 16px;font-size:14px;line-height:20px;color:#555555;">Está no aparelho onde o Bots está instalado?</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+              <tr>
+                <td class="btn" align="center" style="background:#2f5bd3;border-radius:12px;">
+                  <a href="https://updates.example.invalid/entrar?token_hash={{ .TokenHash }}&amp;type=magiclink" style="display:inline-block;padding:13px 28px;font-size:15px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:12px;">Entrar no Bots</a>
+                </td>
+              </tr>
+            </table>
+
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:32px 0 0;">
+              <tr><td class="rule" style="border-top:1px solid #e2e2e2;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+            <p class="muted" style="margin:20px 0 0;font-size:13px;line-height:19px;color:#666666;">O código e o botão funcionam uma vez só. Se não foi você que pediu, pode ignorar este e-mail: ninguém entra sem ele.</p>
+
+          </td>
+        </tr>
+      </table>
+      <p class="muted" style="margin:20px 0 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;color:#969696;">Bots · seus ajudantes de IA</p>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

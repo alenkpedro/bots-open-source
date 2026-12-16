@@ -1,0 +1,391 @@
+name: BotMac
+options:
+  bundleIdPrefix: com.pedroalencar.botclone
+  # The app speaks Portuguese: system menus, dialogs ("Cancelar") and dates follow it.
+  developmentLanguage: pt-BR
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  BotKitUI:
+    path: ../BotKitUI
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    exactVersion: 2.55.2
+# The dev channel (scripts/release-dev.sh overrides these on the command line): builds that only
+# Alex gets. Empty here, so Xcode and scripts/release.sh build the normal app.
+settings:
+  base:
+    BOTS_CHANNEL: ""
+    BOTS_DEV_FEED: ""
+    BOTS_IOS_SUFFIX: ""
+    BOTS_MAC_SUFFIX: ""
+    BOTS_DISPLAY_NAME: Bots
+    BOTS_APP_GROUP: group.com.pedroalencar.botclone
+    BOTS_APP_ICON: AppIcon
+    BOTS_BASE_VERSION: ""
+targets:
+  BotMac:
+    type: application
+    platform: macOS
+    sources: [Sources, Resources]
+    info:
+      path: Info.plist
+      properties:
+        # The updater (Updater.swift): where new versions are announced, and the key they're signed with.
+        BotsUpdateFeed: https://updates.example.invalid/updates/mac.json
+        BotsUpdatePublicKey: "DbSHDGaQESI9v84WxG1HObQU86uTfACidvJuMmaVngQ="
+        # Dev builds also read their own feed (a secret gist) and take whichever build is newer.
+        BotsChannel: $(BOTS_CHANNEL)
+        BotsDevFeed: $(BOTS_DEV_FEED)
+        BotsBaseVersion: $(BOTS_BASE_VERSION)
+        CFBundleLocalizations: [pt-BR, en]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.pedroalencar.botclone.signin
+            CFBundleURLSchemes: [bots-app]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Modelo de Bot
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.pedroalencar.bots.template]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.pedroalencar.bots.template
+            UTTypeDescription: Modelo de Bot
+            UTTypeConformsTo: [public.json, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [bots]
+    dependencies:
+      - package: BotKitUI
+      - package: Supabase
+        product: Supabase
+    settings:
+      base:
+        PRODUCT_NAME: Bots
+        # Bots Beta (scripts/beta-mac.sh) is .mac.beta, next to Bots.
+        PRODUCT_BUNDLE_IDENTIFIER: com.pedroalencar.botclone.mac$(BOTS_MAC_SUFFIX)
+        MARKETING_VERSION: "1.4.8"
+        CURRENT_PROJECT_VERSION: "134"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: $(BOTS_DISPLAY_NAME)
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        ASSETCATALOG_COMPILER_APPICON_NAME: $(BOTS_APP_ICON)
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Para gravar mensagens de voz e ditar para os seus Bots."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Para transformar o que você fala em texto. Quando o Mac permite, isso acontece nele mesmo."
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postBuildScripts:
+      # botd, Node, the VM recipe and the voice installer go inside the app (see the script).
+      - name: Bundle botd
+        script: '"$SRCROOT/../scripts/bundle-botd.sh"'
+        basedOnDependencyAnalysis: false
+  BotiOS:
+    type: application
+    platform: iOS
+    info:
+      path: ../BotiOS/Info.plist
+      properties:
+        # So the update row can tell AltStore / SideStore apart from other stores (PhoneUpdates.swift).
+        # The dev build sits next to the normal app: its own id, name, App Group and AltStore source.
+        BotsChannel: $(BOTS_CHANNEL)
+        BotsDevFeed: $(BOTS_DEV_FEED)
+        BotsBaseVersion: $(BOTS_BASE_VERSION)
+        CFBundleLocalizations: [pt-BR, en]
+        BotsAppGroup: $(BOTS_APP_GROUP)
+        LSApplicationQueriesSchemes: [altstore-classic, altstore, sidestore, feather, livecontainer, stikstore, trollapps, flarestore]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.pedroalencar.botclone.signin
+            CFBundleURLSchemes: [bots-app]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Modelo de Bot
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.pedroalencar.bots.template]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.pedroalencar.bots.template
+            UTTypeDescription: Modelo de Bot
+            UTTypeConformsTo: [public.json, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [bots]
+        LSSupportsOpeningDocumentsInPlace: false
+        # The background check for new messages when there's no push (BackgroundCheck.swift).
+        # audio: the Bot's screen in picture-in-picture keeps showing over other apps (ScreenPiP).
+        UIBackgroundModes: [fetch, audio]
+        # The Bot at work in the Dynamic Island (BotActivity.swift).
+        NSSupportsLiveActivities: true
+        BGTaskSchedulerPermittedIdentifiers: [com.pedroalencar.botclone.ios.refresh]
+        # The Bots in the share sheet's top row (ShareSuggestions.swift) are "send message" donations.
+        NSUserActivityTypes: [INSendMessageIntent]
+    deploymentTarget: "18.0"
+    sources:
+      - path: ../BotiOS/Sources
+      # The widgets' drawings and Permitir / Negar, also in the app (its demo shows the widgets).
+      - ../BotiOS/Widgets/WidgetViews.swift
+      - ../BotiOS/Widgets/DecideIntent.swift
+      - ../BotiOS/Widgets/TalkIntent.swift
+      - ../BotiOS/Widgets/BotActivity.swift
+      - Sources/Models.swift
+      - Sources/DataStore.swift
+      - Sources/SupabaseStore.swift
+      - Sources/AppModel.swift
+      - Sources/BrainMenu.swift
+      - Sources/SideResize.swift
+      - Sources/TextRules.swift
+      - Sources/Diagnostics.swift
+      - Sources/Platform.swift
+      - Sources/Notifier.swift
+      - Sources/InAppBanner.swift
+      - Sources/SessionStorage.swift
+      - Sources/RoutineText.swift
+      - Sources/RoutineViews.swift
+      - Sources/OnboardingTour.swift
+      - Sources/GroupEditor.swift
+      - Sources/Connectors.swift
+      - Sources/GoogleSignIn.swift
+      - Sources/LoopbackReceiver.swift
+      - Sources/Call.swift
+      - Sources/CallLine.swift
+      - Sources/SignInScreen.swift
+      - Sources/Profile.swift
+      - Sources/AccessViews.swift
+      - Sources/WhatsNew.swift
+      - Sources/Celebration.swift
+      - Sources/E2E.swift
+      - Sources/E2EViews.swift
+      - Sources/ChatImage.swift
+      - Sources/ChatThumbnail.swift
+      - Sources/SharedGroup.swift
+      - Sources/BotIntents.swift
+      - Sources/ConversationMedia.swift
+      - Sources/SkillList.swift
+      - Sources/ConnectorCardView.swift
+      - Sources/Extras.swift
+      - Sources/ConversationWork.swift
+      - Sources/KeysSettings.swift
+      - Sources/SavedLogins.swift
+      - Sources/ContactInfo.swift
+      - Sources/ContactSection.swift
+      - Sources/PaymentsSettings.swift
+      - Sources/OnePasswordSettings.swift
+      - Sources/MarketplaceImport.swift
+      - Sources/BotRoles.swift
+      - Sources/PagesModel.swift
+      - Sources/GroupPeople.swift
+      - Sources/ConnectorCatalog.swift
+      - Sources/AppLogo.swift
+      - Sources/ThreadPanel.swift
+      - Sources/McpOAuth.swift
+      - Sources/TeamViews.swift
+      - Sources/SheetKit.swift
+      - Sources/RequestQueue.swift
+      - Sources/ConnectorUse.swift
+      - Sources/PinnedTag.swift
+      - Sources/SnapshotCache.swift
+      - Sources/Topics.swift
+      - Sources/Language.swift
+      - Sources/Usage.swift
+      # Visão geral of a Bot's page (BotPage on the Mac, the profile's sections on the iPhone).
+      - Sources/BotOverviewData.swift
+      - Sources/RoutineImport.swift
+      - Sources/DemoData.swift
+      - Sources/CompareClips.swift
+      # The app's words in English (Language.swift), shared with the Mac.
+      - Resources/Localizable.xcstrings
+      - path: ../BotiOS/Resources
+        optional: true
+        buildPhase: resources
+    dependencies:
+      - package: BotKitUI
+      - package: Supabase
+        product: Supabase
+      - target: BotShare
+        embed: true
+      - target: BotWidgets
+        embed: true
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: ../BotiOS/Bots.entitlements
+        PRODUCT_NAME: Bots
+        PRODUCT_BUNDLE_IDENTIFIER: com.pedroalencar.botclone.ios$(BOTS_IOS_SUFFIX)
+        MARKETING_VERSION: "1.4.8"
+        CURRENT_PROJECT_VERSION: "134"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: $(BOTS_DISPLAY_NAME)
+        ASSETCATALOG_COMPILER_APPICON_NAME: $(BOTS_APP_ICON)
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        # Landscape only for the computer's screen and the photo viewer; the rest stays upright (Rotation in BotiOSApp.swift).
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSCameraUsageDescription: "Para ler o QR do Mac e tirar fotos para os Bots."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Para gravar mensagens de voz e ditar para os seus Bots."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Para transformar o que você fala em texto. Quando o aparelho permite, isso acontece nele mesmo."
+        # Calls on the same Wi-Fi talk to the Mac directly (CallLine.swift).
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Para as ligações com os Bots falarem direto com o seu Mac quando vocês estão na mesma rede Wi-Fi: a voz chega mais rápido."
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+  BotShare:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    info:
+      path: ../BotiOS/ShareExtension/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: $(BOTS_DISPLAY_NAME)
+        BotsAppGroup: $(BOTS_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            # A Bot tapped in the share sheet's top row opens this extension with that chat (ShareSuggestions).
+            IntentsSupported: [INSendMessageIntent]
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 10
+              NSExtensionActivationSupportsFileWithMaxCount: 5
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+    sources:
+      - path: ../BotiOS/ShareExtension
+        excludes: ["*.entitlements", "Info.plist"]
+      - Sources/SharedGroup.swift
+      - Sources/SessionStorage.swift
+      - ../BotiOS/Sources/ShareSuggestions.swift
+      - path: ../BotiOS/Resources/supabase.example.json
+        buildPhase: resources
+    dependencies:
+      - package: BotKitUI
+      - package: Supabase
+        product: Supabase
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: ../BotiOS/ShareExtension/ShareExtension.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.pedroalencar.botclone.ios$(BOTS_IOS_SUFFIX).share
+        MARKETING_VERSION: "1.4.8"
+        CURRENT_PROJECT_VERSION: "134"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+  BotWidgets:
+    # The Home and Lock Screen widgets (BotiOS/Widgets): they read what the app writes into the
+    # App Group; Permitir / Negar answers with the session kept there too.
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    info:
+      path: ../BotiOS/Widgets/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: $(BOTS_DISPLAY_NAME)
+        BotsAppGroup: $(BOTS_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    sources:
+      - path: ../BotiOS/Widgets
+        excludes: ["*.entitlements", "Info.plist"]
+      - Sources/SharedGroup.swift
+      - Sources/SessionStorage.swift
+      - path: ../BotiOS/Resources/supabase.example.json
+        buildPhase: resources
+    dependencies:
+      - package: BotKitUI
+      - package: Supabase
+        product: Supabase
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: ../BotiOS/Widgets/Widgets.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.pedroalencar.botclone.ios$(BOTS_IOS_SUFFIX).widgets
+        MARKETING_VERSION: "1.4.8"
+        CURRENT_PROJECT_VERSION: "134"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+  BotMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - Sources/Models.swift
+      - Sources/DataStore.swift
+      - Sources/SavedLogins.swift
+      - Sources/SupabaseStore.swift
+      - Sources/AppModel.swift
+      - Sources/SideResize.swift
+      - Sources/TextRules.swift
+      - Sources/Diagnostics.swift
+      - Sources/ComputerScreen.swift
+      - Sources/ChatThumbnail.swift
+      - Sources/FloatingScreen.swift
+      - Sources/TaskRecorder.swift
+      - Sources/SearchPalette.swift
+      - Sources/Pickers.swift
+      - Sources/SessionStorage.swift
+      - Sources/RoutineText.swift
+      - Sources/Connectors.swift
+      - Sources/ConnectorUse.swift
+      - Sources/SnapshotCache.swift
+      - Sources/LocalServer.swift
+      - Sources/AppKeys.swift
+      - Sources/GoogleSignIn.swift
+      - Sources/LoopbackReceiver.swift
+      - Sources/Call.swift
+      - Sources/CallLine.swift
+      - Sources/SignInScreen.swift
+      - Sources/Platform.swift
+      - Sources/Notifier.swift
+      - Sources/BotIntents.swift
+      - Sources/InAppBanner.swift
+      - Sources/ConnectorCardView.swift
+      - Sources/Extras.swift
+      - Sources/KeysSettings.swift
+      - Sources/PaymentsSettings.swift
+      - Sources/OnePasswordSettings.swift
+      - Sources/MarketplaceImport.swift
+      - Sources/BotRoles.swift
+      - Sources/PagesModel.swift
+      - Sources/GroupPeople.swift
+      - Sources/SheetKit.swift
+      - Sources/Topics.swift
+      - Sources/Language.swift
+      - Sources/ConnectorCatalog.swift
+      - Sources/AppLogo.swift
+      - Sources/McpOAuth.swift
+      - Sources/AppMenu.swift
+      - Sources/Setup.swift
+      - Sources/OnboardingCard.swift
+      - Sources/OnboardingTour.swift
+      - Sources/FrameioSignIn.swift
+      - Sources/DemoData.swift
+      - Sources/BrowserLogins.swift
+      - Sources/BotBackups.swift
+      - Sources/SetupInstaller.swift
+      - Sources/E2E.swift
+      - Sources/Usage.swift
+      - Sources/RoutineImport.swift
+      - Sources/Plugins.swift
+      - Sources/CursorBuddy.swift
+    dependencies:
+      - package: Supabase
+        product: Supabase
+      - package: BotKitUI
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+schemes:
+  BotMac:
+    build:
+      targets:
+        BotMac: all
+        BotMacTests: [test]
+    test:
+      targets: [BotMacTests]
+  BotiOS:
+    build:
+      targets:
+        BotiOS: all

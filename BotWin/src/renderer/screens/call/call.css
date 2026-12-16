@@ -1,0 +1,32 @@
+.call-btn { border-radius: 50%; background: var(--surface-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.call-btn:hover { background: var(--surface-hover); }
+.call-btn.on { background: var(--text); color: var(--bg); }
+.call-btn.danger { background: var(--danger); color: var(--on-danger); }
+/* Centred by its margins, not a transform: slide-down animates the transform, and the bar came in off-centre and jumped. */
+.call-bar { position: absolute; top: 60px; left: 0; right: 0; margin-inline: auto; z-index: 6; width: min(440px, calc(100% - 40px)); display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; border-radius: 999px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); box-shadow: var(--shadow-pop); animation: slide-down var(--slow) var(--spring); }
+.call-settings { display: flex; flex-direction: column; }
+.call-setting-row { padding: 8px 4px; gap: 8px; border-bottom: 1px solid var(--border); }
+.call-setting-row:last-child { border-bottom: 0; }
+.call-screen { position: fixed; inset: 0; z-index: 57; background: var(--bg); display: flex; flex-direction: column; align-items: center; padding: 0 20px 20px; animation: fade-in var(--base); }
+.call-top { width: 100%; height: 64px; display: flex; align-items: center; padding-left: 4px; flex-shrink: 0; }
+:root.mac .call-top { padding-left: 76px; }
+.orb-wrap { position: relative; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; }
+.orb-wrap canvas { position: absolute; inset: 0; }
+.orb-avatar { position: relative; border-radius: 50%; }
+.call-transcript { flex: 1; width: 100%; max-width: 560px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 20px 0; }
+.call-line { font: var(--type-body); max-width: 85%; user-select: text; }
+.call-line.me { align-self: flex-end; text-align: right; color: var(--text-muted); }
+.call-line.bot { align-self: flex-start; color: var(--text); }
+.call-line.danger { color: var(--danger); align-self: center; text-align: center; }
+.call-bottom { width: 100%; max-width: 560px; gap: 12px; flex-shrink: 0; }
+/* Ouvir a voz antes de escolher (Call.swift VoiceList). */
+.voice-list { padding: 8px 4px; border-bottom: 1px solid var(--border); gap: 2px; }
+.voice-row { gap: 8px; padding: 3px 0; cursor: default; border-radius: var(--r-sm); }
+.voice-row:focus-visible { outline: 2px solid var(--focus); }
+/* call-voice-play: its own name; as .voice-play it shared a class with the chat's voice memo button (conversation.css). */
+.call-voice-play { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.call-voice-play.on { background: var(--accent); color: var(--on-accent); }
+.voice-wave { display: inline-flex; align-items: center; gap: 1.5px; height: 12px; }
+.voice-wave i { width: 2px; height: 12px; border-radius: 1px; background: var(--accent); animation: voice-wave 0.9s ease-in-out infinite; transform-origin: center; }
+@keyframes voice-wave { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .voice-wave i { animation: none; transform: scaleY(0.6); } }

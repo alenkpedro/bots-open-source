@@ -1,0 +1,232 @@
+/* The conversation's 1.2 pieces (port-1.2-conversation.md), beside conversation.css. */
+
+/* Header: the right-hand buttons, the engine cards and the pinned bar under it. */
+.header-actions { position: absolute; right: 12px; top: 10px; gap: 4px; } /* 32 px buttons, centred on the 52 px header */
+/* On Windows the minimize/maximize/close buttons sit over the window's top-right corner (caption-safe,
+   140 px): with the panel closed the chat reaches that corner, so its buttons step left of them. */
+html:not(.mac) .header-actions.flush { right: 152px; }
+/* The Bot's brain beside the call (ModelChip.tsx): quiet like the buttons, a pill only under the pointer. */
+.header-model { height: 28px; max-width: 220px; padding: 0 8px; border-radius: 999px; display: flex; align-items: center; gap: 6px; color: var(--text-muted); min-width: 0; }
+.header-model:hover { background: var(--surface-2); color: var(--text); }
+/* What the chip opens: a short menu, not the picker with a search. */
+.brain-menu { width: 260px; max-height: 420px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.brain-menu-row { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 6px; color: var(--text); text-align: left; flex-shrink: 0; }
+.brain-menu-row:hover { background: var(--surface-hover); }
+.brain-menu-divider { height: 1px; background: var(--border); margin: 4px 2px; flex-shrink: 0; }
+.brain-menu-efforts { display: flex; gap: 4px; padding: 0 2px; }
+.brain-menu-effort { flex: 1; height: 26px; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brain-menu-effort.on { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); font-weight: 600; }
+.conv-overlays { position: absolute; top: 56px; left: 0; right: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.conv-overlays > * { pointer-events: auto; }
+.engine-updates-slot { display: flex; justify-content: center; width: 100%; pointer-events: none !important; }
+.engine-updates-slot > * { pointer-events: auto; }
+.engine-updates-slot:empty { display: none; }
+.pin-bar { height: 34px; max-width: min(520px, calc(100% - 40px)); padding: 0 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; min-width: 0; animation: fade-in var(--fast) ease-out; }
+.pin-bar:hover { background: var(--surface-hover); }
+.msg.flashed { background: color-mix(in srgb, var(--accent-fill) 14%, transparent); transition: background var(--base) ease-in; }
+.msg { transition: background 600ms ease-out; }
+
+/* The working line opens "O que está fazendo". */
+.working-line.clickable { cursor: pointer; align-self: flex-start; border-radius: 10px; }
+.working-mascot { position: relative; display: inline-flex; }
+.mascot-prop { position: absolute; left: 20px; top: 13px; width: 17px; height: 17px; border-radius: 50%; background: var(--surface-2); box-shadow: 0 0 0 2px var(--bg); display: inline-flex; align-items: center; justify-content: center; animation: prop-in 250ms ease-out, prop-bob 2s ease-in-out 250ms infinite; }
+@keyframes prop-in { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes prop-bob { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(1.5px) rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .mascot-prop { animation: none; } }
+.work-group { gap: 2px; }
+
+/* Bubbles: a colleague's on the left without your colour; reactions in one pill on the edge; the quote clicks. */
+.bubble.person { background: var(--surface-2); color: var(--text); white-space: pre-wrap; display: flex; flex-direction: column; gap: 4px; }
+.bubble.person .bubble-time { color: var(--text-subtle); }
+.bubble-wrap.has-reactions { padding-bottom: 16px; }
+.reaction-pill2 { position: absolute; bottom: -18px; height: 24px; padding: 0 2px; border-radius: 999px; background: var(--surface-2); box-shadow: 0 0 0 2px var(--bg); display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; z-index: 1; }
+.bubble.bot .reaction-pill2, .bubble.person .reaction-pill2 { left: 10px; }
+.bubble.user .reaction-pill2 { right: 10px; }
+.reaction-pill2 button { height: 20px; padding: 0 4px; border-radius: 999px; display: inline-flex; align-items: center; gap: 2px; font-size: 15px; }
+.reaction-pill2 button.on { background: color-mix(in srgb, var(--accent-fill) 22%, transparent); }
+.reaction-pill2 button:hover { background: var(--surface-hover); }
+.reaction-who { position: absolute; bottom: 30px; left: 0; max-width: 280px; width: max-content; white-space: normal; padding: 4px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--shadow-pop); color: var(--text); pointer-events: none; animation: fade-in var(--fast) ease-out; }
+.bubble.user .reaction-who { left: auto; right: 0; }
+.quote-btn { text-align: left; display: block; padding: 0; color: inherit; cursor: pointer; }
+
+/* Quiet lines and small cards. */
+.quiet-line { display: inline-flex; align-items: center; gap: 4px; color: var(--text-subtle); padding: 2px 0 0 22px; font-weight: 400; }
+/* .stopped-card and .stopped-icon live in ui/states.css: a second copy here drew the card's edge twice. */
+.pill-btn { align-self: flex-start; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--surface-2); display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+.pill-btn:hover { background: var(--surface-hover); }
+.sent-line { max-width: 560px; }
+.sent-bar { width: 220px; height: 3px; }
+.sent-bar span { display: block; height: 3px; border-radius: 2px; background: var(--accent); transition: width 100ms linear; }
+.refusal-reason { max-width: 560px; width: 100%; height: 36px; padding: 0 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text); animation: fade-in var(--fast) ease-out; }
+.refusal-reason:focus { border-color: var(--focus); outline: none; }
+.owner-line { max-width: 560px; display: flex; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--r-lg); background: var(--surface); }
+.call-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); }
+.call-pill:hover { background: var(--surface-hover); }
+.send-state { gap: 8px; padding: 2px 8px; animation: fade-in var(--fast) ease-out; }
+.steps-line { max-width: 420px; padding: 10px 14px; border-radius: var(--r-lg); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.steps-head { gap: 8px; width: 100%; text-align: left; }
+.steps-divider { height: 1px; background: var(--border); }
+.folded-line { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); align-self: flex-start; }
+.folded-line:not(.static):hover { background: var(--surface-2); }
+.mini-btn { width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mini-btn:hover { background: var(--surface-hover); }
+
+/* Plan, Gmail, key and reply cards. */
+.plan-card, .work-card { max-width: 440px; width: 100%; padding: 10px 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.work-card { padding: 16px; }
+.work-card.key-card { border-radius: var(--r-xl); } /* a key to paste: one of the big action cards (10/11) */
+.plan-step { padding: 3px 0; }
+.plan-mark { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.plan-check { width: 16px; height: 16px; border-radius: 50%; background: var(--success); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.plan-check.paused { background: var(--surface-2); }
+.plan-pending { width: 14px; height: 14px; border-radius: 50%; border: 1.5px dashed var(--text-subtle); }
+.plan-bar { height: 3px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.plan-bar span { display: block; height: 100%; border-radius: 2px; background: var(--link); transition: width 250ms ease-out; }
+.round-badge { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sample-box { padding: 8px; border-radius: 10px; background: var(--surface-2); }
+/* key-card-input, login-choice, login-code-*, brain-pick-tile: the chat's own names. The short ones (key-input, choice,
+   code-slot, brain-tile) belong to the sign-in, the kit and Preparar este PC, and each drew over the other. */
+.key-card-input { height: 40px; padding: 0 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-input); color: var(--text); font-size: 13px; }
+.key-card-input:focus { border-color: var(--focus); outline: none; }
+.replies-card { max-width: 560px; width: 100%; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+.reply-block { padding: 10px; border-radius: 10px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+.reply-number { min-width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; font-weight: 400; }
+.reply-picture { position: relative; align-self: flex-start; padding: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.reply-picture img { display: block; max-height: 300px; max-width: 100%; }
+.reply-post { padding-left: 8px; border-left: 3px solid var(--border); display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+.reply-draft { padding: 8px; border-radius: 6px; background: color-mix(in srgb, var(--accent-fill) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent-fill) 35%, transparent); white-space: pre-wrap; }
+.accent-ink { color: var(--accent-ink); }
+/* TextBox: a box for a few lines of your own text, with a focus ring and no scrollbar track standing in it. */
+.text-box { width: 100%; min-height: 110px; padding: 8px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-input); color: var(--text); font: var(--type-body); resize: vertical; scrollbar-width: thin; }
+.text-box::placeholder { color: var(--text-subtle); }
+.text-box:focus { border: 2px solid var(--focus); padding: 7px; outline: none; }
+
+/* The question card: options as buttons, the letter in the chat's colour. */
+.q-option2 { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); text-align: left; width: 100%; }
+.q-option2:hover { background: color-mix(in srgb, var(--accent-ink) 4%, var(--bg)); border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent); }
+.q-option2.on { background: color-mix(in srgb, var(--accent-ink) 8%, var(--bg)); border: 1.5px solid var(--accent-ink); }
+.q-letter { width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--accent-ink) 12%, transparent); color: var(--accent-ink); font: var(--type-caption); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.q-option2.on .q-letter { background: var(--accent-ink); color: var(--bg); } /* the ink colour as a fill takes the page's colour: white on it was 2.1:1 in the dark theme */
+.q-arrow { color: var(--text-subtle); }
+.q-option2:hover .q-arrow { color: var(--accent-ink); }
+.question-card { gap: 8px; }
+
+/* Approval: the command on the card's face, and the refused foot. */
+.command-box { padding: 8px; border-radius: 10px; background: var(--surface-2); font-size: 12px; line-height: 16px; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+.refused-foot { display: flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 8px; border-radius: 10px; background: var(--surface-2); color: var(--text-subtle); }
+
+/* Sign-in: the app first ("Mais rápido"), the site below; the code in boxes; the QR. */
+.app-connected { max-width: 420px; min-height: 40px; padding: 0 8px; gap: 6px; border-radius: var(--r-lg); background: var(--surface); }
+.app-or-site { max-width: 440px; width: 100%; padding: 8px; gap: 4px; border-radius: var(--r-lg); background: var(--surface); }
+.login-choice { gap: 8px; padding: 8px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+.login-choice.quick { border: 1.5px solid var(--accent-ink); }
+.login-choice .card-btn { padding: 0 14px; }
+.quick-tag { font-size: 11px; font-weight: 600; color: var(--accent-ink); padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent-ink) 14%, transparent); }
+.site-globe { width: 40px; height: 40px; border-radius: 10px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.code-boxes { position: relative; display: flex; gap: 6px; justify-content: center; cursor: text; }
+.login-code-slot { width: 40px; height: 50px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-input); display: inline-flex; align-items: center; justify-content: center; font: 600 22px/1 var(--font-mono); color: var(--text); }
+.login-code-slot.current { border: 2px solid var(--focus); }
+.login-code-slot.checking { opacity: 0.6; }
+.login-code-input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: text; }
+.qr-progress { gap: 8px; min-height: 44px; justify-content: center; border-radius: 12px; background: var(--surface-2); }
+.qr-picture { width: 216px; height: 216px; padding: 8px; box-sizing: content-box; border-radius: 14px; background: #fff; image-rendering: pixelated; align-self: center; object-fit: contain; }
+.qr-code-box { gap: 8px; padding: 8px 12px; border-radius: 14px; background: var(--surface-2); }
+
+/* Albums, "Fotos e arquivos" and the viewer. */
+.media-album { display: grid; grid-template-columns: 150px 150px; gap: 3px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); width: max-content; }
+.album-cell, .media-cell { position: relative; width: 150px; height: 150px; padding: 0; background: var(--surface-2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.album-cell img, .album-cell video, .media-cell img, .media-cell video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.preview-grid { display: grid; gap: 3px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); width: max-content; }
+.preview-grid .album-cell { width: 116px; height: 116px; }
+.preview-number { position: absolute; top: 5px; left: 5px; padding: 2px 6px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #fff; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.album-more { position: absolute; inset: 0; background: rgba(0,0,0,0.5); color: #fff; font-size: 30px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.media-grid .media-cell { width: 100%; height: auto; aspect-ratio: 1; }
+.viewer { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.86); display: flex; flex-direction: column; padding: 24px; gap: 16px; animation: fade-in var(--fast) ease-out; }
+.viewer-top { gap: 8px; min-width: 0; }
+.viewer-middle { flex: 1; min-height: 0; gap: 16px; align-items: center; }
+.viewer-stage { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+.viewer-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.14); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.viewer-btn.big { width: 44px; height: 44px; }
+.viewer-btn:not(:disabled):hover { background: rgba(255,255,255,0.25); }
+.viewer-btn:disabled { opacity: 0.3; }
+.viewer-media { max-width: 100%; max-height: 100%; border-radius: 14px; object-fit: contain; display: block; }
+.viewer-card { align-items: center; gap: 8px; padding: 32px; border-radius: 16px; background: var(--surface); text-align: center; }
+.viewer-card .pill-btn { align-self: center; }
+.viewer-scroll { height: 100%; width: min(900px, 100%); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.viewer-page { width: 100%; border-radius: 6px; background: #fff; display: block; }
+.viewer-text { height: 100%; width: min(900px, 100%); overflow: auto; margin: 0; padding: 16px; border-radius: 14px; background: var(--surface); color: var(--text); font: 13px/19px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Brain updates, at the top of the conversation. */
+.engine-updates { width: min(440px, calc(100% - 40px)); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.engine-card { width: 100%; display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 16px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); box-shadow: var(--shadow-pop); animation: fade-in var(--fast) ease-out; }
+.engine-card.stacked { cursor: pointer; position: relative; }
+.engine-card.stacked::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -7px; height: 12px; border-radius: 0 0 14px 14px; background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid color-mix(in srgb, var(--text) 6%, transparent); border-top: 0; z-index: -1; }
+.engine-logos { position: relative; height: 32px; flex-shrink: 0; }
+.engine-logos > span { position: absolute; top: 0; display: inline-flex; }
+.engine-collapse { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--surface); }
+.engine-progress { position: relative; min-width: 128px; height: 28px; padding: 0 12px; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--text) 8%, transparent); display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.engine-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 55%, transparent); transition: width 250ms ease-out; }
+
+/* The composer: "@Name" marked while you write (the text drawn under a field whose own letters are clear). */
+.composer-field { position: relative; flex: 1; min-width: 0; display: flex; align-self: center; overflow: hidden; }
+.composer-field .composer-input { align-self: stretch; }
+.composer-backdrop { position: absolute; left: 0; right: 0; top: 0; padding: 4px 0 5px; font: var(--type-body); line-height: 19px; white-space: pre-wrap; overflow-wrap: break-word; color: var(--text); pointer-events: none; }
+.composer-mention { text-shadow: 0.35px 0 0 currentColor; }
+.composer-field.marked .composer-input { color: transparent; caret-color: var(--text); }
+.composer-field.marked .composer-input::selection { color: transparent; }
+
+/* Tópicos (Topics.tsx): the card in the chat and the top of an open topic. */
+.topic-card { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 420px; padding: 10px; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); cursor: pointer; font: inherit; }
+.topic-card:hover { background: var(--surface-hover, var(--surface-2)); }
+.topic-tile { width: 32px; height: 32px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); flex-shrink: 0; }
+.topic-header { padding: 10px 12px; border-radius: var(--r-lg); border: 1px solid var(--border); background: color-mix(in srgb, var(--surface-2) 55%, transparent); margin-bottom: 12px; }
+.row-tag { font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 1px 6px; border-radius: 5px; background: color-mix(in srgb, var(--text-muted) 14%, transparent); }
+/* WhatsApp's link card in one piece, like Grok Bot's "Link your phone" (Alex, 28/10): the QR centred, and under it the
+   code's pill, which is the number's field until there's a code. */
+.qr-link { gap: 12px; align-items: center; }
+.qr-link .qr-picture { align-self: center; }
+.qr-center { text-align: center; }
+.qr-code-pill { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 20px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.qr-code-pill .mono { font-size: 26px; font-weight: 600; letter-spacing: 3px; }
+.qr-code-pill:hover { background: var(--surface-hover); }
+.qr-number-pill { display: flex; align-items: center; gap: 8px; width: 100%; height: 48px; padding: 0 6px 0 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+.qr-number-pill:focus-within { border-color: var(--accent); }
+.qr-number-pill input { background: none; border: 0; outline: none; color: var(--text); font-size: 15px; min-width: 0; }
+.qr-pill-divider { width: 1px; height: 22px; background: var(--border); }
+.qr-pill-send { height: 30px; padding: 0 10px; border-radius: 999px; background: var(--surface); color: var(--text-subtle); font-size: 13px; font-weight: 600; flex-shrink: 0; }
+.qr-pill-send.on { background: var(--accent); color: var(--on-accent); }
+/* Agora in the team chat's top bar (TeamNow.tsx): the working mascots stacked, a dot and "2 trabalhando". */
+.team-now-pill { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); }
+.team-now-pill:hover { background: var(--surface-hover); }
+.team-now-stack { position: relative; height: 18px; flex-shrink: 0; }
+.team-now-stack > span { position: absolute; top: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--bg); display: flex; }
+.team-now-dot { width: 6px; height: 6px; border-radius: 3px; flex-shrink: 0; }
+.team-now-list { width: 340px; padding-bottom: 6px; }
+.team-now-row { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 14px; text-align: left; min-width: 0; }
+.team-now-row:hover { background: var(--surface-hover); }
+.team-now-free { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 4px 14px 0; padding-top: 8px; border-top: 1px solid var(--border); }
+
+/* The brain picker with icons (BrainChipMenu, Alex 29/10: "só tem texto"). */
+.brain-menu { width: 300px; max-height: 520px; }
+.brain-pick { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 5px 8px; border-radius: 8px; color: var(--text); text-align: left; flex-shrink: 0; background: none; border: 0; cursor: pointer; }
+.brain-pick:hover { background: var(--surface-hover); }
+.brain-pick.selected:not(:hover) { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.brain-pick-tile { width: 30px; height: 30px; border-radius: 8px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.brain-pick-tile.framed { border: 1px solid var(--border); box-sizing: border-box; }
+.brain-pick-tile.on { background: var(--accent); }
+.brain-switch { color: var(--accent); font-weight: 500; }
+.brain-effort-head { gap: 5px; padding: 2px 8px 0; align-items: center; font-weight: 500; }
+.brain-menu-efforts.segmented { gap: 2px; padding: 2px; margin: 0 4px 4px; border-radius: 8px; background: var(--surface-2); }
+.brain-menu-efforts.segmented .brain-menu-effort { background: none; }
+.brain-menu-efforts.segmented .brain-menu-effort.on { background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); color: var(--text); }
+
+/* A video edit's briefing (BriefingCard): chips that wrap, "Outra" dashed, a quiet field for your own words. */
+.briefing-card { gap: 14px; }
+.brief-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.brief-chip { min-height: 32px; padding: 6px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); font: 500 13px/18px var(--font-sans); text-align: left; }
+.brief-chip:hover { border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent); }
+.brief-chip.on { background: color-mix(in srgb, var(--accent-ink) 14%, var(--bg)); border: 1.5px solid var(--accent-ink); color: var(--text); font-weight: 600; }
+.brief-chip.other { background: none; border: 1px dashed color-mix(in srgb, var(--text-subtle) 60%, transparent); }
+.brief-text { resize: vertical; min-height: 36px; }

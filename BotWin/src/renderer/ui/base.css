@@ -1,0 +1,124 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font: var(--type-body); color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased; overflow: hidden; user-select: none; cursor: default;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; }
+input, textarea, select { font: inherit; color: inherit; }
+textarea, input[type="text"], input[type="password"], input[type="email"], input[type="search"], input:not([type]) { user-select: text; cursor: text; }
+a { color: var(--accent-ink); }
+:focus { outline: none; }
+/* no border-radius here: the outline follows each control's own shape (pills stay pills) */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.selectable { user-select: text; cursor: text; }
+/* A frame doesn't take the app's color-scheme (tokens.css): when the frame and its page differ, Chromium paints the
+   frame opaque (Cards.tsx WidgetCard). Each stays as it was, and a widget sets its own on the element. */
+iframe { color-scheme: normal; }
+.mono { font-family: var(--font-mono); }
+
+/* thin overlay scrollbars like macOS */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text-muted) 45%, transparent); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--text-muted) 70%, transparent); }
+
+.t-caption { font: var(--type-caption); }
+.t-small { font: var(--type-small); }
+.t-body { font: var(--type-body); }
+.t-callout { font: var(--type-callout); }
+.t-title { font: var(--type-title); }
+.t-display { font: var(--type-display); }
+.muted { color: var(--text-muted); }
+.subtle { color: var(--text-subtle); }
+.danger { color: var(--danger); }
+.success { color: var(--success); }
+.semibold { font-weight: 600; }
+.medium { font-weight: 500; }
+.one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.two-lines { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; min-width: 0; }
+.drag { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+/* Electron's drag strips take the click even under a modal: with the window not maximized, the apps sheet's X sat over
+   the top bar and didn't close (Pessoa3, 30/10). While something covers the window, nothing drags it. */
+body:has(:is(.viewer, .call-screen, .tour-screen, .compare-full, .teach-stage, .overlay-dim, .dialog-dim, .page-dim, .search-dim, .popover-catch)) .drag { -webkit-app-region: no-drag; }
+.card { background: var(--surface); border-radius: var(--r-lg); }
+/* Small targets (14 to 22 px: a Bot's brain logo, the little X's) look the same and take the click on 24 px around
+   their centre, like .bulk-circle's ::after (bulk.css). */
+:is(.brain-logo, .outbox-x, .st-rule-remove, .rule-remove, .reply-x, .bulk-close) { position: relative; }
+:is(.brain-logo, .outbox-x, .st-rule-remove, .rule-remove, .reply-x, .bulk-close)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* What a section shows when it opens: it fades in while the arrow turns, on the one timing (--disclose), instead of popping. */
+.disclosed { animation: fade-in var(--disclose); }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes slide-down { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* The ways out: a layer fades, a card goes back to the size it popped in from (Overlay.swift, 0.97), a menu does both. */
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes shrink-out { to { transform: scale(0.97); } }
+@keyframes pop-out { to { opacity: 0; transform: scale(0.97); } }
+@keyframes slide-up-out { to { opacity: 0; transform: translateY(-16px); } }
+/* Reduzir movimento: everything lands in 1 ms and plays once. Without the count the loops ran 1 ms forever, a strobe
+   (audit 09/11). The spinner says "loading", so it keeps turning; each other loop rests beside its own rule. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  .spinner { animation-duration: 0.8s !important; animation-iteration-count: infinite !important; }
+}
+
+/* main layout */
+.main-layout { display: flex; height: 100%; position: relative; }
+.sidebar-col { background: var(--sidebar); flex-shrink: 0; display: flex; flex-direction: column; min-width: 0; }
+.center-col { flex: 1; min-width: 360px; position: relative; display: flex; flex-direction: column; background: var(--bg); }
+.panel-col { flex-shrink: 0; background: var(--bg); display: flex; flex-direction: column; min-width: 0; position: relative; animation: panel-in var(--slow) var(--spring); }
+@keyframes panel-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* Closing (App.tsx keeps it for --base): the way it came, back; the columns' widths don't animate. */
+.panel-col.leaving { animation: panel-out var(--base) ease-out forwards; pointer-events: none; }
+@keyframes panel-out { to { transform: translateX(40px); opacity: 0; } }
+.col-divider { width: 1px; background: var(--border); position: relative; flex-shrink: 0; z-index: 3; }
+.resize-handle { position: absolute; top: 0; bottom: 0; left: -3px; width: 7px; cursor: col-resize; }
+.resize-handle:hover { background: color-mix(in srgb, var(--text) 12%, transparent); }
+.center-fill { flex: 1; display: flex; align-items: center; justify-content: center; }
+/* Windows draws its caption buttons over the top-right 52 px; keep that corner draggable. */
+.caption-safe { position: absolute; top: 0; right: 0; width: 140px; height: 52px; z-index: 1; pointer-events: none; }
+/* Whatever covers the whole window starts below that strip, so its close X never sits under Windows' own
+   buttons (testers, 26/10: the file viewer's X was under the close button). */
+html:not(.mac) :is(.viewer, .call-screen, .tour-screen, .compare-full, .teach-stage, .overlay-dim, .dialog-dim, .page-dim, .search-dim) { padding-top: 52px; }
+html:not(.mac) .inapp-stack { top: 56px; }
+.reaction-cell { width: 38px; height: 38px; border-radius: 10px; font-size: 22px; transition: transform var(--fast) ease-out; }
+.reaction-cell:hover { background: var(--surface-2); transform: scale(1.06); } /* a nudge, not a jump: 1.12 crowded the next one (10/11) */
+.app-menu { animation: pop-in var(--fast) var(--ease-out); transform-origin: top left; }
+/* In-app banners (InAppBanner.swift): a pile in the top right corner, the newest on top. */
+.inapp-stack { position: fixed; top: 48px; right: 12px; z-index: 55; width: 380px; max-width: calc(100vw - 24px); transition: height var(--slow) var(--spring); }
+.inapp-banner { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--surface); border-radius: 18px; border: 1px solid color-mix(in srgb, var(--border) 80%, transparent); box-shadow: var(--shadow-pop); transform-origin: top center; touch-action: none;
+  transition: transform var(--slow) var(--bounce-soft), opacity 250ms ease-out; animation: slide-down var(--slow) var(--spring); }
+/* Emptied, the pile goes back up and fades (Services.tsx keeps its last notes for --base). */
+.inapp-stack.leaving { animation: slide-up-out var(--base) ease-out forwards; pointer-events: none; }
+/* Carrying an error, the pile goes above a page's window and the windows Ajustes opens (60), still under the menus (70). */
+.inapp-stack.over { z-index: 65; }
+.inapp-count { flex-shrink: 0; padding: 3px 7px; border-radius: 99px; background: var(--surface-2); color: var(--text-muted); font: 600 12px/14px var(--font-sans); font-variant-numeric: tabular-nums; }
+/* Fields mark the focus on their own edge (a border or a 1 px line inside, in --focus), not with the ring. The ones
+   that had no edge to mark it on get that line beside their own rule (audit 09/11). */
+input:focus-visible, textarea:focus-visible { outline: none; }
+/* A ring drawn outside a row is cut off by a group that clips (overflow: hidden): there the rows wear it inside, like .sk-row. */
+:is(.panel-group, .sheet-group, .schedule-choices, .newbot-card) > :focus-visible, :is(.panel-row-label, .sheet-row-main, .panel-member, .panel-file, .folder-row):focus-visible { outline-offset: -2px; }
+.picker { position: fixed; width: 300px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-pop); animation: pop-in var(--fast) var(--ease-out); max-height: calc(100vh - 40px); overflow-y: auto; }
+.picker-input { flex: 1; background: transparent; border: 0; font: var(--type-body); }
+.picker-row { width: 100%; height: 30px; padding: 0 8px; border-radius: 6px; display: flex; align-items: center; gap: 8px; }
+.picker-row:hover:not(:disabled) { background: var(--surface-hover); }
+.picker-row:disabled { opacity: 0.45; }
+::-webkit-scrollbar-corner { background: transparent; }
+/* A notice from the admin panel (InAppBanner.swift AnnouncementCard): a card at the top of the window. */
+.announcement { position: fixed; top: 24px; left: 0; right: 0; margin-inline: auto; z-index: 56; /* centred without a transform: slide-down owns it */ width: 440px; max-width: calc(100vw - 32px); padding: 16px;
+  background: var(--surface); border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); box-shadow: var(--shadow-pop);
+  display: flex; flex-direction: column; gap: 8px; animation: slide-down var(--slow) var(--spring); }
+.announcement[data-closing] { animation: slide-up-out var(--base) ease-out forwards; pointer-events: none; }
+.announcement-close { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-subtle); flex-shrink: 0; border-radius: 50%; }
+.announcement-close:hover { background: var(--surface-2); }
+.announcement-link { align-self: flex-start; margin-left: 23px; font: var(--type-callout); color: var(--accent); }

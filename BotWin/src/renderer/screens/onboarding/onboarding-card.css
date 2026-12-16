@@ -1,0 +1,42 @@
+/* The first-use cards (OnboardingCard.swift). One hue, no blue-to-violet: the app's accent fill, fading to itself at
+   70% of where it starts (31/10 S10, decided 10/11); the app's blue, not Windows' own accent. */
+.ob-backdrop { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; animation: fade-in var(--fast) ease-out;
+  background: radial-gradient(700px circle at 0 0, color-mix(in srgb, var(--accent-fill) 30%, transparent), transparent), var(--bg); }
+.ob-card { width: 500px; max-width: calc(100vw - 32px); border-radius: 28px; overflow: hidden; background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: var(--shadow-modal); animation: pop-in var(--base) var(--ease-out); }
+.ob-visual { height: 250px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: radial-gradient(320px circle at 50% 0, rgba(255,255,255,0.18), transparent),
+              linear-gradient(to bottom, color-mix(in srgb, var(--accent-fill) 85%, transparent), color-mix(in srgb, var(--accent-fill) 59.5%, transparent)), var(--surface); }
+.ob-body { align-items: center; text-align: center; gap: 8px; padding: 20px 32px 32px; }
+.ob-title { font: 700 20px/26px var(--font-sans); letter-spacing: -0.3px; color: var(--text); margin-top: 4px; }
+.ob-text { font: var(--type-small); color: var(--text-muted); max-width: 400px; margin-bottom: 8px; }
+.ob-dots { display: flex; gap: 6px; align-items: center; }
+.ob-dots span { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 25%, transparent); transition: width var(--base) var(--spring), background var(--base); }
+.ob-dots span.on { width: 18px; background: var(--text); }
+.ob-links { display: flex; gap: 16px; justify-content: center; }
+.ob-link { font: var(--type-small); color: var(--text-muted); background: none; }
+.ob-link:hover { color: var(--text); }
+.ob-visual .tour-notes { padding: 0 32px; }
+
+/* The brain step: the question and the tiles on the left, the chosen one big on the right. */
+.ob-split { width: 760px; height: 480px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); display: flex; border-radius: 24px; overflow: hidden;
+  background: var(--surface); border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow-modal); animation: pop-in var(--base) var(--ease-out); }
+.ob-left { width: 360px; flex-shrink: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.ob-left .ob-title { margin-top: 0; }
+.ob-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ob-tile { min-height: 84px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px;
+  transition: transform var(--fast) var(--spring), border-color var(--fast), background var(--fast); }
+.ob-tile:hover { background: var(--surface-hover); }
+.ob-tile:active { transform: scale(0.97); }
+.ob-tile.on { border: 1.5px solid var(--system-accent); background: color-mix(in srgb, var(--system-accent) 16%, transparent); }
+.ob-tile.on .app-logo, .ob-tile.on img { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--system-accent) 80%, transparent)); }
+.ob-tile-name { font: 600 12px/16px var(--font-sans); color: var(--text); }
+.ob-tile-sub { font: 400 10px/13px var(--font-sans); color: var(--text-muted); }
+.ob-go { display: flex; width: 100%; justify-content: space-between; }
+.ob-go .btn-label { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+.ob-foot { display: flex; align-items: center; gap: 16px; }
+.ob-right { flex: 1; margin: 8px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center;
+  background: linear-gradient(to bottom left, color-mix(in srgb, var(--accent-fill) 55%, transparent), color-mix(in srgb, var(--accent-fill) 38.5%, transparent)), var(--surface-2); }
+.ob-right .ob-logo { filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent-fill) 70%, transparent)); animation: pop-in var(--base) var(--ease-out); }
+.ob-right-name { font: 700 18px/24px var(--font-sans); color: var(--text); }
+.ob-right-text { font: var(--type-small); color: color-mix(in srgb, var(--text) 80%, transparent); max-width: 280px; }

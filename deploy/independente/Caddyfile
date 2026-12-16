@@ -1,0 +1,15 @@
+# Troque pelo seu domínio. Nunca exponha a porta 54322.
+bots.exemplo.com {
+    request_body {
+        max_size 100MB
+    }
+    @api path /auth/v1/* /rest/v1/* /storage/v1/* /realtime/v1/*
+    handle @api {
+        reverse_proxy 127.0.0.1:54322 {
+            header_up X-Bots-Bridge direct
+        }
+    }
+    handle {
+        respond 404
+    }
+}

@@ -1,0 +1,15 @@
+.avatar { position: relative; display: inline-block; flex-shrink: 0; }
+.working-badge { position: absolute; border-radius: 50%; background: var(--warning); box-shadow: 0 0 0 1px var(--sidebar); }
+.working-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--warning); animation: ripple 1.4s linear infinite; }
+@keyframes ripple { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.1); opacity: 0; } }
+/* Reduzir movimento: the dot alone says "working"; a ring standing still around it reads as a second badge. */
+@media (prefers-reduced-motion: reduce) { .working-ring { display: none; } }
+.primary-badge { position: absolute; right: -3px; bottom: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 0 1.5px var(--sidebar); display: inline-flex; align-items: center; justify-content: center; }
+.person-photo { border-radius: 50%; object-fit: cover; border: 0.5px solid var(--border); display: block; flex-shrink: 0; }
+.person-avatar { border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.role-tag { font: var(--type-caption); color: var(--text-muted); padding: 1px 6px; border-radius: 5px; background: var(--surface-2); border: 0.5px solid color-mix(in srgb, var(--border) 60%, transparent); max-width: 120px; }
+/* The main Bot's crown where there's no mascot (a photo), and a team leader's star (Sidebar.swift LeaderBadge, PrimaryBadge). */
+.primary-badge { width: 13px; height: 13px; }
+.leader-star { position: absolute; right: -3px; bottom: -3px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 0 1.5px var(--sidebar); display: inline-flex; align-items: center; justify-content: center; z-index: 1; }
+/* Its role's tag: a tint of the text, not surface-2 (on a selected row, itself surface-2, the tag lost its box; Iago, 22/10). */
+.role-tag { background: color-mix(in srgb, var(--text-muted) 16%, transparent); }

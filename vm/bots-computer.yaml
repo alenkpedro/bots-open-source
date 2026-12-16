@@ -1,0 +1,133 @@
+# The Bots' computer: a Linux VM on this Mac (Lima + Apple Virtualization).
+# Same recipe as Better Clicky's computer (virtual screen + Openbox + Chromium + VNC/noVNC),
+# plus work tools, the Bot workspace shared at /workspace, and Chromium open to Playwright (CDP).
+#   then:   limactl shell bots-computer -- bash -s < vm/desktop.sh   (wallpaper, dock, browser launcher)
+#   create: limactl create --name bots-computer vm/bots-computer.yaml && limactl start bots-computer  (from the repo root)
+minimumLimaVersion: 2.0.0
+vmType: vz
+cpus: 2
+memory: 4GiB
+disk: 20GiB
+mountType: virtiofs
+mounts:
+- location: "~/BotComputer/workspace"
+  mountPoint: /workspace
+  writable: true
+- location: "~/BotComputer/vm-shared"
+  mountPoint: /mnt/bots
+  writable: false
+portForwards:
+- guestPort: 6080          # noVNC (live screen + takeover)
+  hostIP: 127.0.0.1
+  hostPort: 47080
+- guestPort: 9222          # Chromium DevTools (Playwright)
+  guestIP: 127.0.0.1
+  hostIP: 127.0.0.1
+  hostPort: 47222
+- guestPortRange: [1, 65535]
+  proto: any
+  ignore: true
+containerd:
+  system: false
+  user: false
+provision:
+- mode: system
+  script: |
+    set -eux
+    export DEBIAN_FRONTEND=noninteractive
+    u="{{.User}}"; h="$(getent passwd "$u" | cut -d: -f6)"
+    if [ ! -f /var/lib/bots-computer-provisioned ]; then
+      apt-get update
+      apt-get install -y --no-install-recommends \
+        xvfb x11vnc openbox xdotool xclip x11-utils xauth dbus-x11 chromium \
+        fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-dejavu-core \
+        novnc websockify ca-certificates xterm locales plank pcmanfm xfce4-terminal feh xcompmgr \
+        git curl wget unzip jq python3 python3-pip python3-venv nodejs npm ffmpeg imagemagick build-essential
+      sed -i 's/^# *pt_BR.UTF-8/pt_BR.UTF-8/; s/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen && locale-gen
+      touch /var/lib/bots-computer-provisioned
+    fi
+    install -d -o "$u" -g "$u" "$h/.config/openbox" "$h/.vnc" "$h/.bot-chrome"
+    cat > "$h/.config/openbox/autostart" <<'AUTOSTART'
+    # Desktop: compositor, our wallpaper, the dock (see vm/desktop.sh). The browser opens from the
+    # dock or when a Bot needs it (DevTools on 127.0.0.1:9222, forwarded to the Mac for Playwright).
+    xcompmgr -n &
+    feh --no-fehbg --bg-fill /usr/share/backgrounds/bots.png &
+    (sleep 1; plank) &
+    AUTOSTART
+    chown -R "$u:$u" "$h/.config" "$h/.bot-chrome"
+    cat > /etc/systemd/system/bots-xvfb.service <<UNIT
+    [Unit]
+    Description=Bots screen
+    [Service]
+    User=$u
+    ExecStart=/usr/bin/Xvfb :1 -screen 0 1280x800x24 -nolisten tcp
+    Restart=always
+    [Install]
+    WantedBy=multi-user.target
+    UNIT
+    cat > /etc/systemd/system/bots-desktop.service <<UNIT
+    [Unit]
+    Description=Bots desktop session
+    After=bots-xvfb.service
+    Requires=bots-xvfb.service
+    [Service]
+    User=$u
+    Environment=DISPLAY=:1
+    Environment=LANG=pt_BR.UTF-8
+    ExecStartPre=/bin/sleep 1
+    ExecStart=/usr/bin/dbus-launch --exit-with-session /usr/bin/openbox-session
+    Restart=always
+    [Install]
+    WantedBy=multi-user.target
+    UNIT
+    cat > /etc/systemd/system/bots-vnc.service <<UNIT
+    [Unit]
+    Description=Bots screen sharing
+    After=bots-xvfb.service
+    Requires=bots-xvfb.service
+    [Service]
+    User=$u
+    ExecStartPre=/bin/sh -c 'x11vnc -storepasswd "\$(cat /mnt/bots/vnc-password)" $h/.vnc/passwd'
+    ExecStart=/usr/bin/x11vnc -display :1 -rfbauth $h/.vnc/passwd -localhost -forever -shared -rfbport 5901 -noxdamage -quiet
+    Restart=always
+    [Install]
+    WantedBy=multi-user.target
+    UNIT
+    cat > /etc/systemd/system/bots-novnc.service <<UNIT
+    [Unit]
+    Description=Bots screen viewer
+    After=bots-vnc.service
+    [Service]
+    User=$u
+    ExecStart=/usr/bin/websockify --web /usr/share/novnc 0.0.0.0:6080 127.0.0.1:5901
+    Restart=always
+    [Install]
+    WantedBy=multi-user.target
+    UNIT
+    systemctl daemon-reload
+    systemctl enable --now bots-xvfb bots-desktop bots-vnc bots-novnc
+# The VM can't reach this Mac: host.lima.internal is the Mac's own 127.0.0.1 (its admin panel, voice
+# server...). Replies, DNS and DHCP pass; the rest is refused. Every boot (rules don't survive one);
+# botd applies the same rules, plus the port of its own tools (botd/src/vm.ts firewallScript).
+- mode: system
+  script: |
+    set -eu
+    command -v iptables-restore >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends iptables
+    h=$(getent ahostsv4 host.lima.internal | awk 'NR==1{print $1}'); [ -n "$h" ] || h=192.168.5.2
+    iptables-restore --noflush <<'RULES'
+    *filter
+    :BOTS-HOST - [0:0]
+    -F BOTS-HOST
+    -A BOTS-HOST -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
+    -A BOTS-HOST -p udp --dport 53 -j RETURN
+    -A BOTS-HOST -p tcp --dport 53 -j RETURN
+    -A BOTS-HOST -p udp --dport 67 -j RETURN
+    -A BOTS-HOST -j REJECT
+    COMMIT
+    RULES
+    iptables -C OUTPUT -d "$h" -j BOTS-HOST 2>/dev/null || iptables -I OUTPUT 1 -d "$h" -j BOTS-HOST
+images:
+- location: https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-genericcloud-arm64.qcow2
+  arch: aarch64
+- location: https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-genericcloud-amd64.qcow2
+  arch: x86_64

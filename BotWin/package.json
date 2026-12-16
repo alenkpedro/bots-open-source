@@ -1,0 +1,39 @@
+{
+  "name": "bots-windows",
+  "productName": "Bots",
+  "version": "1.4.8",
+  "private": true,
+  "description": "Bots for Windows: the same app as on the Mac, on Electron.",
+  "main": "out/main/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-ort.mjs && electron-vite dev",
+    "build": "node scripts/copy-ort.mjs && electron-vite build",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "dist:win": "npm run build && npm run bundle && electron-builder --win --x64 --arm64",
+    "bundle": "node scripts/bundle-runtime.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.1",
+    "@supabase/supabase-js": "^2.117.2",
+    "@types/node": "^24.19.2",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^44.7.2",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^6.0.0",
+    "javascript-obfuscator": "^5.9.0",
+    "lucide-react": "^1.57.0",
+    "pdfjs-dist": "6.4.299",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rollup-plugin-obfuscator": "^1.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.4",
+    "zustand": "^5.0.15"
+  }
+}

@@ -1,0 +1,41 @@
+/* Bulk selection (BulkSelection.swift): rows, circles, the drag rectangle, header, actions and the notice with its pile. */
+.bulk-list { position: relative; }
+.bulk-row { display: flex; align-items: center; gap: 0; border-radius: var(--r-sm); position: relative;
+  transition: background var(--fast) ease-out, box-shadow var(--fast) ease-out; }
+.bulk-row.picked { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.bulk-row.returning { animation: bulk-back var(--slow) var(--spring) both; }
+@keyframes bulk-back { from { opacity: 0; transform: scale(0.96); transform-origin: top; } to { opacity: 1; transform: none; } }
+.bulk-slot { width: 0; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; transition: width 260ms var(--spring); }
+.bulk-slot.shown { width: 24px; }
+.bulk-circle { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0;
+  box-shadow: inset 0 0 0 1.5px var(--text-subtle); animation: bulk-circle-in var(--base) var(--spring); position: relative; }
+.bulk-circle::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.bulk-circle.on { background: var(--accent); box-shadow: none; }
+@keyframes bulk-circle-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+.bulk-rect { position: absolute; pointer-events: none; border-radius: var(--r-sm); background: color-mix(in srgb, var(--accent) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent); z-index: 5; }
+
+.bulk-header { gap: 8px; min-height: 28px; }
+.bulk-destroy { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; border-radius: var(--r-sm); font: 600 12px/16px var(--font-sans);
+  color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); white-space: nowrap; }
+.bulk-bar { gap: 4px; animation: bulk-up 260ms var(--spring); }
+@keyframes bulk-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.bulk-action { flex: 1; min-width: 0; min-height: 32px; padding: 0 8px; border-radius: var(--r-sm); font: 600 12px/16px var(--font-sans);
+  display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text); transition: opacity var(--fast); }
+.bulk-action.primary { background: var(--accent-bubble); color: var(--accent-on-bubble); }
+.bulk-action.destroy { background: var(--danger); color: var(--on-danger); }
+.bulk-action:not(:disabled):active { opacity: 0.8; }
+.bulk-action:disabled { opacity: 0.45; }
+
+.bulk-notice { position: relative; animation: bulk-notice-in var(--slow) var(--spring); }
+@keyframes bulk-notice-in { from { opacity: 0; transform: scale(0.9); transform-origin: top; } to { opacity: 1; transform: none; } }
+.bulk-pile-card { position: absolute; left: 0; right: 0; top: 0; height: 40px; padding: 0 12px; display: flex; align-items: center; transform-origin: top;
+  border-radius: var(--r-md); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); font: var(--type-small); color: var(--text-muted); }
+.bulk-notice-bar { position: relative; z-index: 4; border-radius: var(--r-md); background: var(--text); color: var(--bg); box-shadow: var(--shadow-pop); }
+.bulk-undo { height: 26px; padding: 0 8px; border-radius: var(--r-sm); background: var(--bg); color: var(--text); font: 600 12px/16px var(--font-sans); flex-shrink: 0; }
+.bulk-close { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; color: var(--danger); flex-shrink: 0; border-radius: 50%; }
+.bulk-clock { height: 2px; margin: 0 12px; padding-bottom: 4px; box-sizing: content-box; }
+.bulk-clock span { display: block; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--bg) 50%, transparent); transition: width 100ms linear; }
+.bulk-failure { height: 36px; padding: 0 12px; display: flex; align-items: center; border-radius: var(--r-md); background: var(--danger); color: var(--on-danger);
+  font: 500 12px/16px var(--font-sans); animation: fade-in var(--base) ease-out; }
+@media (prefers-reduced-motion: reduce) { .bulk-pile-card { display: none; } .bulk-notice { padding-bottom: 0 !important; } }

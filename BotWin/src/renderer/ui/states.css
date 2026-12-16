@@ -1,0 +1,17 @@
+/* EmptyState.swift: empty, loading, error and stopped. */
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 40px 0; width: 100%; }
+.empty-state.compact { gap: 4px; padding: 16px 0; }
+.loading-rows { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.loading-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); flex-shrink: 0; }
+.loading-line { display: block; width: 100%; border-radius: 4px; background: var(--surface-2); }
+.error-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 24px 0; width: 100%; }
+/* the only .stopped-card (the chat had a second one): the Mac's edge and its 12 inside (EmptyState.swift StoppedCard) */
+.stopped-card { display: flex; align-items: flex-start; gap: 8px; padding: 12px; max-width: 520px; width: 100%; border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.stopped-icon { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--warning) 14%, transparent); }
+.stopped-continue { align-self: flex-start; margin-top: 8px; height: 30px; padding: 0 16px; border-radius: 999px; background: var(--surface-2); color: var(--text);
+  display: inline-flex; align-items: center; gap: 6px; font: 600 12px/16px var(--font-sans); }
+/* A milestone's party (Celebration.swift). */
+.celebration { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.milestone-number { font-weight: 900; line-height: 1; font-family: ui-rounded, "Segoe UI Variable Display", var(--font-sans); background-clip: text; -webkit-background-clip: text;
+  color: transparent; filter: drop-shadow(0 6px 18px color-mix(in srgb, #A78BFA 35%, transparent)); animation: number-in 600ms var(--bounce) 150ms both; }
+@keyframes number-in { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }

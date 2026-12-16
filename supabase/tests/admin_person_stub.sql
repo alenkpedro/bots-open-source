@@ -1,0 +1,8 @@
+-- As colunas e tabelas que admin_person (migração 36) lê e que os outros esqueletos não têm, para testar
+-- num Postgres descartável. Ver admin_person_test.sql.
+alter table auth.users add column if not exists created_at timestamptz default now(), add column if not exists last_sign_in_at timestamptz, add column if not exists raw_app_meta_data jsonb default '{}';
+alter table public.runs add column if not exists engine text, add column if not exists model text not null default 'auto', add column if not exists status text not null default 'done', add column if not exists error text;
+create table if not exists public.user_settings (user_id uuid primary key references auth.users(id), timezone text not null default 'America/Sao_Paulo', default_model text not null default 'auto', onboarding_done boolean not null default false, display_name text, avatar_url text, avatar_seed text);
+create table if not exists public.computers (id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id), name text not null default 'Mac', kind text not null default 'host', status text not null default 'asleep', last_seen_at timestamptz, daemon_version text, engines jsonb not null default '[]', created_at timestamptz not null default now());
+create table if not exists public.devices (id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id), platform text not null, apns_token text, last_seen_at timestamptz, created_at timestamptz not null default now());
+create table if not exists public.conversations (id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id), created_at timestamptz not null default now());

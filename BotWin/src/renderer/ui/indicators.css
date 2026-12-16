@@ -1,0 +1,19 @@
+/* BotThinking (BotThinking.swift): the stacked crew and the light across "Kirk está trabalhando". */
+.bot-thinking .crew-face { position: absolute; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg); background: var(--bg); display: inline-flex; }
+.thinking-label { animation: fade-in 250ms ease-out; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.thinking-label.shimmer {
+  background: linear-gradient(90deg, var(--text-subtle) 0%, var(--text-subtle) 35%, color-mix(in srgb, var(--text-subtle) 15%, #fff) 50%, var(--text-subtle) 65%, var(--text-subtle) 100%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: thinking-shimmer 1.6s steps(30) infinite, fade-in 250ms ease-out; /* steps: see .shimmer in kit.css */
+}
+@keyframes thinking-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+/* The pulse after "Digitando…" melts in, and "Trabalhando…"'s dots: CSS, not a render every frame. */
+.typing-pulse-l { animation: typing-pulse-l 1.26s ease-in-out infinite; }
+.typing-pulse-r { animation: typing-pulse-r 1.26s ease-in-out infinite; }
+.typing-pulse-ball { animation: typing-pulse-ball 1.26s ease-in-out infinite; }
+@keyframes typing-pulse-l { 0%, 50%, 100% { opacity: 0.65; } 25% { opacity: 1; } }
+@keyframes typing-pulse-r { 0%, 50%, 100% { opacity: 0.65; } 75% { opacity: 1; } }
+@keyframes typing-pulse-ball { 0%, 50%, 100% { transform: scale(1); } 25% { transform: scale(1.08); } 75% { transform: scale(0.92); } }
+.typing-dot { animation: typing-dot 1.26s ease-in-out infinite; }
+@keyframes typing-dot { 0%, 100% { opacity: 0.3; transform: none; } 50% { opacity: 1; transform: translateY(-2.5px); } }
